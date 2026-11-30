@@ -138,6 +138,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **30/11/2026 (8)** — Analyse « pourquoi aucun achat » (LAB_JOURNAL) : marché -29 % en 60 j, toutes les règles de tendance (même très rapides) sont vendeuses ; levier/dérivés déconseillés ; exécution réelle déjà validée le 25/11.
 - **30/11/2026 (7)** — EXP11 positions COT comme prudence : rejetées. Toutes les pistes du laboratoire en réserve sont testées ; bot réel inchangé.
 - **30/11/2026 (6)** — EXP10 panier BTC+ETH+BNB (réglages réels) : non adopté. Gardien BTC seul confirmé. Bot réel inchangé.
 - **30/11/2026 (5)** — EXP09 indicateurs AEGIS pour l'entrée : rejetés. Bot réel inchangé.

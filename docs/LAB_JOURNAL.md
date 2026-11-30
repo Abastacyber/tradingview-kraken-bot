@@ -412,3 +412,37 @@ BTC ET ETH, pour au moins 2 des 3 durées.
   pendant les hausses (prises de bénéfices, arbitrages de base) : les suivre fait rater des gains.
 - Toutes les pistes en réserve ont été testées (EXP07 à EXP11) : **le gardien BTC seul, investi à 100 %, reste la meilleure
   configuration trouvée**. Seul candidat encore gardé : « cible de volatilité 40 % » (EXP08), si l'enveloppe grossit.
+
+---
+
+## ANALYSE — 30/11/2026 — Pourquoi aucun achat ? Le gardien est-il trop strict ?
+
+Question du propriétaire : pas d'ordre depuis le passage en réel (25/11) ; les règles sont-elles trop strictes ?
+Faut-il du levier ou des dérivés pour « trader quand même » ?
+
+**Marché (Kraken, clôture du 29/11) :** 54 839 €, **-29 % depuis le plus haut des 60 derniers jours** (76 888 €), sous l'EMA200 (65 245 €).
+**Toutes** les règles de tendance testées sont « en dessous » aujourd'hui, même les plus rapides : EMA20 < EMA50, EMA10 < EMA30, EMA5 < EMA20.
+→ Aucune règle de suivi de tendance n'achèterait maintenant, même assouplie.
+
+**Règles plus souples (BTC, stop 12 ATR, limit 0,40 %, 2020 → oct. 2026, un seul réglage chacune — chiffres indicatifs) :**
+
+| Règle | Achats / an | Trades gagnants | Gain moyen / trade | 2024 → oct. 2026 |
+|---|---|---|---|---|
+| Gardien actuel (EMA20/50 + EMA200) | 2,5 | 44 % | +29 % | +92 % (pire baisse -34 %) |
+| Sans filtre EMA200 | 3,2 | 35 % | +22 % | +69 % (-34 %) |
+| EMA10/30 + EMA200 | 3,8 | 50 % | +21 % | +108 % (-29 %) |
+| EMA10/30 sans filtre | 5,3 | 39 % | +15 % | +94 % (-29 %) |
+| EMA5/20 sans filtre | 11 | 29 % | +4 % | +44 % (-43 %) |
+
+- Plus on assouplit, plus on fait de trades, mais **plus la qualité baisse** (EMA5/20 : 11 achats/an, 29 % de gagnants, pire baisse -43 %).
+- Le gardien gagne seulement 44 % de ses trades, mais ses gains sont très gros (+29 % en moyenne) : c'est le principe du suivi de tendance.
+- EMA10/30 fait mieux sur cette période, mais c'est un réglage isolé vu après coup : ne pas changer sans un test de voisinage complet.
+
+**Anciens trades (scalping 2025) :** l'exemple documenté du 22/08/2025 était perdant (achat ≈ 97 700 €, vente ≈ 97 367 €).
+Avec les sorties de l'époque, EXP01 trouve ≈ 57 % de trades gagnants avant frais, mais -0,9 % par trade après frais :
+avoir des trades gagnants ne veut pas dire être rentable.
+
+**Levier / dérivés :** le levier ne crée aucun signal (il agrandit seulement les gains ET les pertes), ajoute un coût de marge
+(≈ 22 %/an sur BTC chez Kraken) et un risque de liquidation. EXP07 : la vente à découvert dégrade le résultat. → déconseillé.
+
+**Exécution réelle :** déjà validée le 25/11 (ordre-test réel : achat, stop posé et retiré, vente, frais 0,80 % × 2, coût 0,24 €).
