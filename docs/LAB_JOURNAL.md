@@ -356,3 +356,33 @@ Bollinger pas au-dessus de la bande haute ; histogramme MACD > 0 ; Connors RSI 2
   (BTC 2020-2023 : +30 %/an au lieu de +53 %). Les confirmations (Heikin Ashi, MACD) arrivent presque toujours le même jour
   que le signal du gardien : elles n'apportent rien.
 - Le gardien entre déjà au bon moment pour une stratégie de tendance : **acheter dès que la tendance est confirmée**.
+
+---
+
+## EXP10 — 30/11/2026 — Panier BTC + ETH + BNB avec les réglages exacts du gardien réel
+
+Rapport : `lab/results/EXP10_panier_reglages_reels.md` · Script : `lab/exp10_panier_reglages_reels.py`
+
+**Pourquoi refaire EXP05 :** EXP05 (20/11) avait été fait avant le stop 12 ATR et avec rééquilibrage annuel. Ici : réglages réels
+(entrée « état », sortie EMA, stop 12 ATR, ordres limit 0,40 %), trois sous-enveloppes égales **sans rééquilibrage** (trois gardiens
+indépendants, comme le ferait le bot), + 0,3 % de glissement sur BNB.
+**Vérifications Kraken (API publique, 30/11) :** les trois paires sont ouvertes ; minimums ≈ 3,2 € (BTC), 3,0 € (ETH), 3,5 € (BNB) →
+compatibles avec 6,67 € par crypto. ⚠️ BNB/EUR : ≈ 0,2 M€ échangés par jour sur Kraken (BTC/EUR ≈ 34 M€).
+**Critère fixé avant :** le panier BTC+ETH+BNB bat BTC seul en Calmar, étude ET contrôle, majorité des 16 réglages.
+
+### Ce que disent les données
+
+| | Étude 2020-2023 | Contrôle 2024-2026 | % réglages > BTC seul (étude / contrôle) |
+|---|---|---|---|
+| BTC seul | +53 %/an, perte max -39 % | +21 %/an, -34 % | — |
+| BTC + ETH + BNB | +69 %/an, -51 % | +22 %/an, -33 % | 44 % / 50 % ❌ |
+| BTC + ETH | +71 %/an, -42 % | +18 %/an, -35 % | 100 % / 25 % ❌ |
+| BTC + BNB | +60 %/an, -59 % | +25 %/an, -36 % | 12 % / 69 % ❌ |
+
+Année par année (contrôle, réglage 20/50) : le panier lisse 2025 (+20 % au lieu de -2 %) mais fait pire en 2026 (-6 % au lieu de +9 %).
+
+### Leçons
+
+- **Non adopté.** Avec les vrais réglages, le petit avantage d'EXP05 disparaît : le panier n'est ni plus rentable ni moins risqué de façon fiable.
+  BTC, ETH et BNB chutent ensemble lors des grandes baisses (corrélation 0,66 à 0,81), et le stop + la sortie EMA protègent déjà chaque position.
+- Le gardien **BTC seul** reste le meilleur choix : le plus liquide, le plus simple, résultats équivalents.
