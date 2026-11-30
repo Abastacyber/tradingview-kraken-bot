@@ -58,17 +58,17 @@ Deux circuits distincts :
 | `MAX_PRICE_DEVIATION_PCT` | variable présente, non branchée |
 | Plan Render | **Starter** (7 $/mois, 0,5 CPU, 512 Mo) : pas de mise en veille — point résolu le 11/11 |
 | Déploiement Render | automatique depuis `feature/orion-protocol-v1` (commit 11ff64e en ligne le 11/11 → correctif sizing déployé) |
-| `TRAILING_ENABLED` sur Render | **false** → aucun stop surveillé par ORION (ni stop Pine, ni trailing). Acceptable en DRY_RUN, **bloquant avant LIVE** |
-| Réglages trailing sur Render | activation 0,3 % / écart 0,04 % (CONF2) : encore plus serrés que le code ; perdants selon EXP01 |
-| `RESTORE_ON_START` sur Render | false (l'état n'est pas relu au redémarrage) |
+| `TRAILING_ENABLED` sur Render | false — **voulu** : ancien circuit 15 min coupé. La protection du gardien réel est le stop 12 ATR posé chez Kraken (étape 5) |
+| Réglages trailing sur Render (`TRAIL_*`) | restes de l'ancien circuit, inutilisés (à nettoyer un jour) |
+| `RESTORE_ON_START` sur Render | false — concerne l'ancien circuit uniquement ; le gardien relit son état sur le disque `/var/data` |
 | `render.yaml` du dépôt | ne reflète PAS les réglages réels de Render (fichier non utilisé) |
 | Secrets (clés Kraken + WEBHOOK_SECRET) | exposés le 11/11 → **renouvelés le 11/11** (nouvelle clé « API NEXT GEN » sans droit de retrait, ancienne supprimée ; /health OK) |
-| **Secrets — 25/11** | export `.env` partagé une 3e fois → **clé Kraken + WEBHOOK_SECRET à renouveler AVANT l'ordre-test réel** ; ne plus jamais exporter le `.env` (capture avec valeurs masquées) |
+| **Secrets — 25/11** | export `.env` partagé une 3e fois → clé Kraken + WEBHOOK_SECRET **renouvelés le 25/11** avant l'ordre-test réel ; ne plus jamais exporter le `.env` (capture avec valeurs masquées) |
 | **Secrets — 20/11** | export `.env` de Render partagé dans la conversation → **clés renouvelées le 20/11** par le propriétaire : nouvelle clé Kraken « THE LAST ONE STANDING » (l'ancienne « API NEXT GEN » doit être supprimée) |
 | `FEE_BUFFER_PCT` sur Render | 0,0015 (0,15 %), vérifié le 20/11 ; aucun `GARDIEN_*` réglé sur Render |
 | Frais Kraken | **confirmés le 20/11** : palier 1 = 0,40 % maker / 0,80 % taker |
 | Droits de la clé « THE LAST ONE STANDING » | **24/11** : Requête (fonds) ✅, consulter ordres ouverts/clôturés ✅, créer/modifier ✅, annuler ✅ ; retrait / adresses de retrait / dépôt ❌ (voulu). Solde Kraken ≈ 0,09 € |
-| Alertes TradingView | mot de passe à mettre à jour s'il y a des alertes actives (non confirmé) |
+| Alertes TradingView | aucune (forfait Basic = 0 alerte technique) ; indicateur « ORION Gardien v1.1 » en affichage seul |
 | Ping `/health` chaque minute (Google Apps Script) | ancien maintien en éveil du plan gratuit ; inutile en Starter mais sans danger |
 
 ## 3. Ce que les données nous ont appris (résumé — détail dans LAB_JOURNAL)
@@ -84,6 +84,8 @@ Deux circuits distincts :
 - **EXP03 (11/11) : règle candidate « ORION GARDIEN v1 »** — acheteur tant que EMA20>EMA50 et prix>EMA200 (journalier),
   vente quand EMA20<EMA50, stop de protection chez Kraken. Confirmée sur ETH/EUR (+40 % quand ETH fait -5 %).
   Au 10/11/2026 : conditions NON réunies (le gardien serait en euros).
+- **EXP07 (30/11) : gardien baissier (vente à découvert) REJETÉ** — 0 % des réglages améliorés sur BTC et ETH ; contrôle BTC +9 %
+  au lieu de +71 %, perte max -56 % au lieu de -34 %. Coût de marge Kraken BTC ≈ 22 %/an + rebonds violents. Le gardien reste en euros pendant les baisses.
 - **EXP06 (20/11) : stop de protection** — un stop proche (3 ATR, -15 %) coûte du rendement ; le seuil -20 % fixe échoue sur ETH ;
   **suiveur 12 ATR** : coût nul sur BTC et ETH, limite un peu la pire perte en cas de panne serveur (-26 % au lieu de -33 %), mais
   ce bénéfice dépend de 1-2 krachs (non calibrable finement). Verrou anti-rachat : rejeté. Décision du propriétaire attendue.
@@ -99,17 +101,15 @@ Deux circuits distincts :
   → Le gardien devra passer des **ordres limit (maker, 0,40 %)** plutôt que market (0,80 %). Moteur du labo réglé par défaut à 0,80 %.
   BNB/EUR existe sur Kraken.
 
-## 4. Prochaine action
+## 4. Prochaine action (au 30/11/2026)
 
-1. **Propriétaire :** vérifier que `/gardien/journal` garde ses vérifications après la mise à jour du 20/11 (preuve de durabilité) ;
-   cocher « Requête » sur la clé API Kraken « THE LAST ONE STANDING » (avant LIVE) ; mettre en pause les alertes de l'ancien Pine 15 min.
-2. **Claude — construction du gardien (option 1 décidée le 20/11 : ORION calcule lui-même le signal)** :
-   ✅ étape 1 signal lecture seule · ✅ étape 2 horloge + journal · ✅ étape 3 enveloppe ORION_CAPITAL
-   + exécution DRY_RUN en ordres limit simulés · ✅ étape 4 état durable (disque Render ; réconciliation Kraken
-   avant LIVE) · ✅ étape 5 stop suiveur 12 ATR (simulé, 22/11) · 🟡 étape 6 : mode d'essai fait (22/11), période de simulation en direct en cours · étape 5 stop de protection chez Kraken ·
-   étape 6 rejeu historique + période DRY_RUN · étape 7 micro-LIVE (100 € proposés, décision du propriétaire).
-   En parallèle : EXP04 (indicateurs institutionnels + AEGIS comme filtres/dosage). Plus tard : TradingView en « deuxième avis ».
-3. **Décision prise le 20/11 :** ORION calcule lui-même le signal (option 1) ; TradingView reviendra en deuxième avis.
+1. **Rien à faire au quotidien : laisser tourner.** Le gardien réel (20 €) est en euros et attend la tendance
+   (BTC ≈ 54 800 € le 29/11 ; conditions d'achat ≈ +20 % plus haut). Le téléphone (ntfy) prévient de tout événement.
+2. **Au premier cycle réel** (achat → stop chez Kraken → vente) : le vérifier ensemble, valider les délais maker 12 h / 3 h.
+3. **Ensuite, décision du propriétaire :** enveloppe définitive.
+4. **Laboratoire pendant l'attente (sans risque) :** taille de position selon la volatilité, panier v2 BTC+ETH+BNB,
+   indicateurs AEGIS pour l'entrée, COT comme prudence. (« Gardien baissier » testé le 30/11 : **rejeté**, EXP07.)
+5. Toutes les étapes du gardien (1 à 7) sont faites : voir le tableau ci-dessus et `docs/MEMORY_ORION_COMPLET.md`.
 
 ## 4bis. Reprendre dans une nouvelle conversation
 
@@ -128,6 +128,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **30/11/2026 (3)** — Vérification des journaux Render (lecture seule) : bougie du 29/11 enregistrée, aucune erreur. EXP07 « gardien baissier » : rejeté. Lignes périmées du tableau d'état et « Prochaine action » corrigées (étapes 1-7 faites, mode réel).
 - **30/11/2026 (2)** — Journaux Render vérifiés par Claude (lecture seule) : bougies lues chaque nuit, aucune erreur, réconciliation OK depuis le 25/11.
   `docs/MEMORY_ORION_COMPLET.md` entièrement réécrite (version 30/11, mode réel).
 - **30/11/2026** — Veille du 29/11 récupérée (`docs/veille/VEILLE_2026-11-29.md`) : BTC 54 271 € le 28/11, gardien en euros, ≈ +22 % pour un achat,

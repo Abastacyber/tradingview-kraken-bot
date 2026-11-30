@@ -266,3 +266,32 @@ ET en contrôle, (c) ≤ 1 déclenchement/an ; parmi les acceptables, la meilleu
   prolongée ou le krach extrême, pas un outil de sortie.** Pas de verrou anti-rachat.
 - Alternative plus simple : stop initial fixe (posé une fois à l'achat, jamais modifié) — mais aucun seuil fixe testé
   n'est à la fois gratuit et utile sur les deux marchés.
+
+---
+
+## EXP07 — 30/11/2026 — « Gardien baissier » : vendre à découvert pendant les baisses ?
+
+Rapport : `lab/results/EXP07_gardien_baissier.md` · Script : `lab/exp07_gardien_baissier.py`
+
+**Règle testée (miroir exact du gardien) :** vente à découvert (marge Kraken Pro, levier 1) quand EMA rapide < lente ET prix < EMA200 ;
+rachat quand rapide > lente ; stop suiveur 12 ATR des deux côtés. **Coûts officiels de marge Kraken** (page support mise à jour le 28/07/2026) :
+BTC 0,01 % à l'ouverture + 0,01 % toutes les 4 h (≈ 22 %/an) ; ETH 0,02 % + 0,02 %/4 h (≈ 44 %/an) ; en plus des frais de transaction.
+**Hypothèse fixée avant :** meilleur rapport rendement ÷ perte max que le gardien seul, étude ET contrôle, majorité des 16 réglages, BTC ET ETH.
+
+### Ce que disent les données
+
+| Contrôle 2024-2026 (médiane, ordres limit) | Gardien seul | Gardien + baissier |
+|---|---|---|
+| BTC | **+71 %**, perte max -34 % | +9 %, perte max -56 % |
+| ETH | **+43 %**, perte max -44 % | +34 %, perte max -55 % |
+
+- **0 % des réglages améliorés**, sur BTC et ETH, étude et contrôle, ordres limit ou immédiats. Rejet net.
+- Même en 2022 (BTC -63 %), le côté baissier ne rapporte que +17 % sur BTC, et il coûte très cher en 2021 et 2023
+  (rebonds violents des marchés baissiers qui déclenchent les stops, + coût de détention de la marge).
+
+### Leçons
+
+- **Rejeté : pas de vente à découvert.** Le BTC monte sur le long terme ; parier contre lui coûte en marge et en rebonds.
+- Le rôle du gardien pendant les baisses est **d'être en euros**, pas de chercher à gagner : c'est exactement ce qu'il fait.
+- Autres raisons de prudence : risque de liquidation (tout le solde Kraken peut servir de garantie), éligibilité de la marge
+  pour un particulier en France non vérifiée.
