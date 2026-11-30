@@ -84,6 +84,8 @@ Deux circuits distincts :
 - **EXP03 (11/11) : règle candidate « ORION GARDIEN v1 »** — acheteur tant que EMA20>EMA50 et prix>EMA200 (journalier),
   vente quand EMA20<EMA50, stop de protection chez Kraken. Confirmée sur ETH/EUR (+40 % quand ETH fait -5 %).
   Au 10/11/2026 : conditions NON réunies (le gardien serait en euros).
+- **EXP09 (30/11) : indicateurs AEGIS (Heikin Ashi, Bollinger, MACD, Connors RSI) pour le jour d'entrée REJETÉS** — aucun n'améliore
+  le gardien de façon fiable ; attendre un repli fait rater les débuts de tendance (BTC 2020-2023 : +30 %/an au lieu de +53 %).
 - **EXP08 (30/11) : taille de position selon la volatilité NON ADOPTÉE** — la « cible de volatilité 40 % » fait un peu mieux sur BTC
   (perte max -30 % au lieu de -34 %, rendement +18,9 %/an au lieu de +20,9 %) mais échoue sur ETH 2020-2023. Candidat si l'enveloppe grossit.
 - **EXP07 (30/11) : gardien baissier (vente à découvert) REJETÉ** — 0 % des réglages améliorés sur BTC et ETH ; contrôle BTC +9 %
@@ -109,8 +111,9 @@ Deux circuits distincts :
    (BTC ≈ 54 800 € le 29/11 ; conditions d'achat ≈ +20 % plus haut). Le téléphone (ntfy) prévient de tout événement.
 2. **Au premier cycle réel** (achat → stop chez Kraken → vente) : le vérifier ensemble, valider les délais maker 12 h / 3 h.
 3. **Ensuite, décision du propriétaire :** enveloppe définitive.
-4. **Laboratoire pendant l'attente (sans risque) :** panier v2 BTC+ETH+BNB, indicateurs AEGIS pour l'entrée, COT comme prudence.
-   (Testés le 30/11 : « gardien baissier » **rejeté** (EXP07) ; taille selon la volatilité **non adoptée**, candidat « cible 40 % » (EXP08).)
+4. **Laboratoire pendant l'attente (sans risque) :** panier v2 BTC+ETH+BNB, COT comme prudence.
+   (Testés le 30/11 : « gardien baissier » **rejeté** (EXP07) ; taille selon la volatilité **non adoptée**, candidat « cible 40 % » (EXP08) ;
+   indicateurs AEGIS pour l'entrée **rejetés** (EXP09).)
 5. Toutes les étapes du gardien (1 à 7) sont faites : voir le tableau ci-dessus et `docs/MEMORY_ORION_COMPLET.md`.
 
 ## 4bis. Reprendre dans une nouvelle conversation
@@ -130,6 +133,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **30/11/2026 (5)** — EXP09 indicateurs AEGIS pour l'entrée : rejetés. Bot réel inchangé.
 - **30/11/2026 (4)** — EXP08 taille de position selon la volatilité : non adoptée (candidat « cible 40 % » gardé). Bot réel inchangé.
 - **30/11/2026 (3)** — Vérification des journaux Render (lecture seule) : bougie du 29/11 enregistrée, aucune erreur. EXP07 « gardien baissier » : rejeté. Lignes périmées du tableau d'état et « Prochaine action » corrigées (étapes 1-7 faites, mode réel).
 - **30/11/2026 (2)** — Journaux Render vérifiés par Claude (lecture seule) : bougies lues chaque nuit, aucune erreur, réconciliation OK depuis le 25/11.

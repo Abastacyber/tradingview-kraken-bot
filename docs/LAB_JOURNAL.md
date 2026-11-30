@@ -326,3 +326,33 @@ fixée le jour de l'achat), risque fixe 15 % (part = 15 % ÷ distance du stop 12
 - Gardé comme **candidat** « cible de volatilité 40 % » : à revoir si l'enveloppe grossit (réduire la perte max de ≈ 4 points
   devient plus intéressant avec un capital plus important) ou avec plus d'historique.
 - Le gardien à 100 % reste le meilleur compromis simplicité / résultat.
+
+---
+
+## EXP09 — 30/11/2026 — Indicateurs AEGIS pour choisir le jour d'entrée
+
+Rapport : `lab/results/EXP09_indicateurs_aegis.md` · Script : `lab/exp09_indicateurs_aegis.py`
+
+**Question :** quand le gardien est au vert, attendre la confirmation d'un indicateur AEGIS avant d'acheter améliore-t-il le résultat ?
+**Variantes fixées avant (journalier) :** Heikin Ashi vert ; Heikin Ashi vert sans mèche basse ; Bollinger repli vers la moyenne 20 j ;
+Bollinger pas au-dessus de la bande haute ; histogramme MACD > 0 ; Connors RSI 2 j < 30. Sorties inchangées.
+**Critère :** meilleur Calmar que le gardien seul, étude ET contrôle, majorité des 16 réglages, BTC ET ETH.
+
+### Ce que disent les données (% des réglages meilleurs que le gardien seul)
+
+| Indicateur | BTC étude | BTC contrôle | ETH étude | ETH contrôle | Verdict |
+|---|---|---|---|---|---|
+| Heikin Ashi vert | 19 % | 25 % | 6 % | 25 % | ❌ quasi neutre |
+| Heikin Ashi vert fort | 25 % | 6 % | 0 % | 81 % | ❌ incohérent |
+| Bollinger repli vers la moyenne | 0 % | 44 % | 0 % | 0 % | ❌ nuisible (BTC étude : 30 %/an au lieu de 53 %) |
+| Bollinger pas au-dessus de la bande haute | 6 % | 6 % | 75 % | 6 % | ❌ |
+| MACD > 0 | 6 % | 19 % | 0 % | 31 % | ❌ neutre (le MACD dit la même chose que les EMA) |
+| Connors RSI repli | 0 % | 56 % | 0 % | 6 % | ❌ nuisible en étude |
+
+### Leçons
+
+- **Rejeté : aucun indicateur AEGIS n'améliore l'entrée du gardien.**
+- Attendre un « meilleur jour » (repli Bollinger, RSI) fait **rater les débuts de tendance forte**, qui font l'essentiel du gain
+  (BTC 2020-2023 : +30 %/an au lieu de +53 %). Les confirmations (Heikin Ashi, MACD) arrivent presque toujours le même jour
+  que le signal du gardien : elles n'apportent rien.
+- Le gardien entre déjà au bon moment pour une stratégie de tendance : **acheter dès que la tendance est confirmée**.
