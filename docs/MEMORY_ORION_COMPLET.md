@@ -189,6 +189,7 @@ hypothèses écrites **avant** les tests, 16 réglages voisins, frais et glissem
 | EXP04a (20/11) | Taux de financement ? | Inutile, rejeté |
 | EXP04b (20/11) | Autres marchés, indicateurs « pros » ? | Robuste sur BTC, ETH, BNB ; pas sur SOL/ADA/XRP/DOGE/EUR-USD/or. Peur & Avidité, volatilité implicite inutiles ; COT en réserve |
 | EXP05 (20/11) | Diversifier ? | BTC+ETH n'aide pas (corrélation 0,81) ; BTC+ETH+BNB aide un peu (pire baisse −30 % vs −34 %) ; limit ≈ +12 points vs marché |
+| EXP11 (30/11) | Positions COT comme prudence ? | **Rejetées** : sur BTC 2024-2026, rendement divisé par 2 pour 4 points de perte max en moins |
 | EXP10 (30/11) | Panier BTC+ETH+BNB avec les réglages réels ? | **Non adopté** : bat BTC seul sur 44 % / 50 % des réglages ; l'avantage d'EXP05 disparaît. BTC seul confirmé |
 | EXP09 (30/11) | Indicateurs AEGIS pour le jour d'entrée ? | **Rejetés** : Heikin Ashi / MACD neutres, repli Bollinger / RSI nuisibles (ratent les débuts de tendance) |
 | EXP08 (30/11) | Taille selon la volatilité ? | **Non adoptée** : « cible 40 % » un peu mieux sur BTC (perte max -30 % au lieu de -34 %), échoue sur ETH 2020-2023 ; candidat si l'enveloppe grossit |
@@ -310,13 +311,14 @@ Les veilles ne peuvent pas écrire sur GitHub : à chaque séance, Claude récup
 
 ### Ensuite (décisions du propriétaire)
 - **Enveloppe définitive** après un cycle réel réussi. Règle : un montant dont on accepte de voir la moitié disparaître temporairement ; jamais d'argent emprunté.
-- **Laboratoire (pendant l'attente, sans risque) :**
-  - positions COT comme prudence.
+- **Laboratoire :** toutes les pistes en réserve ont été testées le 30/11 (EXP07 à EXP11) ; aucune ne bat le gardien BTC seul à 100 %.
+  Candidat gardé : « cible de volatilité 40 % » (EXP08) si l'enveloppe grossit.
 - **TradingView** : alertes possibles seulement avec un forfait payant (facultatif).
 
 ### Abandonné (preuves du labo)
 - Scalping / day-trading (15 min, 1 h) : perdant net de frais (EXP01 + constat réel 25/11).
 - Vente à découvert (« gardien baissier ») : rejetée (EXP07, 30/11).
+- Indicateurs AEGIS pour le jour d'entrée (EXP09), panier BTC+ETH+BNB (EXP10), positions COT (EXP11) : non retenus (30/11).
 - Ancien Pine « Scalp Suiveur v3.1 » : obsolète (et contenait un ancien mot de passe webhook en clair, devenu invalide).
 
 ---

@@ -84,6 +84,8 @@ Deux circuits distincts :
 - **EXP03 (11/11) : règle candidate « ORION GARDIEN v1 »** — acheteur tant que EMA20>EMA50 et prix>EMA200 (journalier),
   vente quand EMA20<EMA50, stop de protection chez Kraken. Confirmée sur ETH/EUR (+40 % quand ETH fait -5 %).
   Au 10/11/2026 : conditions NON réunies (le gardien serait en euros).
+- **EXP11 (30/11) : positions COT comme prudence REJETÉES** — sur BTC 2024-2026, le dosage divise le rendement par 2 (+10-12 %/an
+  au lieu de +21 %) pour 4 points de perte max en moins ; le veto fait pire. Toutes les pistes en réserve sont testées.
 - **EXP10 (30/11) : panier BTC+ETH+BNB avec les réglages réels NON ADOPTÉ** — bat BTC seul sur seulement 44 % (étude) / 50 % (contrôle)
   des réglages ; l'avantage d'EXP05 disparaît avec le stop 12 ATR et sans rééquilibrage. BNB/EUR peu liquide sur Kraken.
 - **EXP09 (30/11) : indicateurs AEGIS (Heikin Ashi, Bollinger, MACD, Connors RSI) pour le jour d'entrée REJETÉS** — aucun n'améliore
@@ -115,7 +117,8 @@ Deux circuits distincts :
 3. **Ensuite, décision du propriétaire :** enveloppe définitive.
 4. **Laboratoire :** pistes principales épuisées le 30/11 — « gardien baissier » **rejeté** (EXP07) ; taille selon la volatilité
    **non adoptée**, candidat « cible 40 % » (EXP08) ; indicateurs AEGIS **rejetés** (EXP09) ; panier BTC+ETH+BNB **non adopté** (EXP10).
-   Reste en réserve : COT comme prudence. Le gardien BTC seul à 100 % est confirmé comme la meilleure configuration.
+   Positions COT comme prudence **rejetées** (EXP11). Le gardien BTC seul à 100 % est confirmé comme la meilleure configuration ;
+   seul candidat gardé : « cible de volatilité 40 % » si l'enveloppe grossit.
 5. Toutes les étapes du gardien (1 à 7) sont faites : voir le tableau ci-dessus et `docs/MEMORY_ORION_COMPLET.md`.
 
 ## 4bis. Reprendre dans une nouvelle conversation
@@ -135,6 +138,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **30/11/2026 (7)** — EXP11 positions COT comme prudence : rejetées. Toutes les pistes du laboratoire en réserve sont testées ; bot réel inchangé.
 - **30/11/2026 (6)** — EXP10 panier BTC+ETH+BNB (réglages réels) : non adopté. Gardien BTC seul confirmé. Bot réel inchangé.
 - **30/11/2026 (5)** — EXP09 indicateurs AEGIS pour l'entrée : rejetés. Bot réel inchangé.
 - **30/11/2026 (4)** — EXP08 taille de position selon la volatilité : non adoptée (candidat « cible 40 % » gardé). Bot réel inchangé.

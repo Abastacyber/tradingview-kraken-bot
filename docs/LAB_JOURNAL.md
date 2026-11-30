@@ -386,3 +386,29 @@ Année par année (contrôle, réglage 20/50) : le panier lisse 2025 (+20 % au l
 - **Non adopté.** Avec les vrais réglages, le petit avantage d'EXP05 disparaît : le panier n'est ni plus rentable ni moins risqué de façon fiable.
   BTC, ETH et BNB chutent ensemble lors des grandes baisses (corrélation 0,66 à 0,81), et le stop + la sortie EMA protègent déjà chaque position.
 - Le gardien **BTC seul** reste le meilleur choix : le plus liquide, le plus simple, résultats équivalents.
+
+---
+
+## EXP11 — 30/11/2026 — Positions COT des gestionnaires d'actifs comme outil de prudence (réglages réels)
+
+Rapport : `lab/results/EXP11_cot_prudence.md` · Script : `lab/exp11_cot_prudence.py`
+
+**Pourquoi :** seul candidat « institutionnel » en réserve depuis EXP04b (il réduisait la perte max mais coûtait du rendement).
+**Test :** réglages du gardien réel ; « réduction » = position nette des gestionnaires d'actifs (CFTC, CME) plus basse qu'il y a
+N = 4, 8 ou 13 semaines (rapport utilisé 4 jours après sa date, jamais avant publication). VETO (pas d'achat tant qu'ils réduisent)
+et DOSAGE (achat à 50 % s'ils réduisent), le dosage étant aussi comparé à un témoin à part fixe.
+**Critère fixé avant :** meilleur Calmar que le gardien seul (et que le témoin), étude ET contrôle, majorité des 16 réglages,
+BTC ET ETH, pour au moins 2 des 3 durées.
+
+### Ce que disent les données
+
+- **BTC, contrôle 2024-2026 : 0 % des réglages améliorés** par le dosage, quelle que soit la durée (rendement ≈ +10 à +12 %/an au lieu
+  de +21 %, perte max ≈ -29 % au lieu de -34 %). Le veto fait pire (jusqu'à -4 %/an et -47 % de perte max sur 13 semaines).
+- ETH, contrôle : le dosage 4 semaines aide (94 %), mais pas en étude (6 %) ni avec 8/13 semaines → incohérent.
+
+### Leçons
+
+- **Rejeté définitivement** : les positions COT n'améliorent pas le gardien. Les fonds réduisent souvent leurs positions
+  pendant les hausses (prises de bénéfices, arbitrages de base) : les suivre fait rater des gains.
+- Toutes les pistes en réserve ont été testées (EXP07 à EXP11) : **le gardien BTC seul, investi à 100 %, reste la meilleure
+  configuration trouvée**. Seul candidat encore gardé : « cible de volatilité 40 % » (EXP08), si l'enveloppe grossit.
