@@ -114,7 +114,12 @@ Deux circuits distincts :
 1. **Rien à faire au quotidien : laisser tourner.** Le gardien réel (20 €) est en euros et attend la tendance
    (BTC ≈ 54 800 € le 29/11 ; conditions d'achat ≈ +20 % plus haut). Le téléphone (ntfy) prévient de tout événement.
 2. **Au premier cycle réel** (achat → stop chez Kraken → vente) : le vérifier ensemble, valider les délais maker 12 h / 3 h.
-3. **Ensuite, décision du propriétaire :** enveloppe définitive.
+3. **Décision en attente du propriétaire (30/11) : augmenter l'enveloppe** (montant annoncé « prochainement »).
+   ⚠️ Changer `GARDIEN_CAPITAL_EUR` sur Render NE SUFFIT PAS : le portefeuille réel (20 €) est mémorisé sur le disque
+   (`gardien_portefeuille_reel.json`, chargé par `_gardien_live_portfolio()` dans app.py). Il faut une fonction de « versement »
+   (seulement si le gardien est en euros sans ordre en cours, solde Kraken vérifié, journalisé + notification) → **GO du
+   propriétaire requis** (circuit de l'argent réel). Rappel donné : 9 trades sur 16 perdants (-4 à -12 %), gain venu de quelques
+   grandes tendances ; règle du montant = accepter d'en voir la moitié disparaître temporairement.
 4. **Laboratoire :** pistes principales épuisées le 30/11 — « gardien baissier » **rejeté** (EXP07) ; taille selon la volatilité
    **non adoptée**, candidat « cible 40 % » (EXP08) ; indicateurs AEGIS **rejetés** (EXP09) ; panier BTC+ETH+BNB **non adopté** (EXP10).
    Positions COT comme prudence **rejetées** (EXP11). Le gardien BTC seul à 100 % est confirmé comme la meilleure configuration ;
@@ -138,6 +143,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **30/11/2026 (9)** — Le propriétaire envisage d'augmenter l'enveloppe (montant à venir). Fonction « versement » nécessaire (GO requis).
 - **30/11/2026 (8)** — Analyse « pourquoi aucun achat » (LAB_JOURNAL) : marché -29 % en 60 j, toutes les règles de tendance (même très rapides) sont vendeuses ; levier/dérivés déconseillés ; exécution réelle déjà validée le 25/11.
 - **30/11/2026 (7)** — EXP11 positions COT comme prudence : rejetées. Toutes les pistes du laboratoire en réserve sont testées ; bot réel inchangé.
 - **30/11/2026 (6)** — EXP10 panier BTC+ETH+BNB (réglages réels) : non adopté. Gardien BTC seul confirmé. Bot réel inchangé.
