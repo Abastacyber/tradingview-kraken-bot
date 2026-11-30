@@ -128,6 +128,8 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **30/11/2026 (2)** — Journaux Render vérifiés par Claude (lecture seule) : bougies lues chaque nuit, aucune erreur, réconciliation OK depuis le 25/11.
+  `docs/MEMORY_ORION_COMPLET.md` entièrement réécrite (version 30/11, mode réel).
 - **30/11/2026** — Veille du 29/11 récupérée (`docs/veille/VEILLE_2026-11-29.md`) : BTC 54 271 € le 28/11, gardien en euros, ≈ +22 % pour un achat,
   « croix de la mort » (EMA50 < EMA200) le 22/11 ; frais Kraken inchangés ; ccxt 4.5.94 sortie (on reste en 4.5.93) ; Sénat a rejeté les amendements crypto (vote final 9/12).
   Récap au propriétaire. **Notifications ntfy ACTIVES** (application Android installée, NTFY_TOPIC réglé ; notification de démarrage reçue).
