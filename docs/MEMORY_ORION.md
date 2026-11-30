@@ -1,6 +1,6 @@
 # ORION — MÉMOIRE VIVANTE
 
-**Dernière mise à jour : 25/11/2026**
+**Dernière mise à jour : 30/11/2026**
 **Statut : GARDIEN RÉEL actif depuis le 25/11/2026 (enveloppe 20 €) — en euros, en attente du signal d'achat**
 
 Ce fichier est LA mémoire du projet. Il est mis à jour (avec la date) à chaque séance de travail.
@@ -128,6 +128,9 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **30/11/2026** — Veille du 29/11 récupérée (`docs/veille/VEILLE_2026-11-29.md`) : BTC 54 271 € le 28/11, gardien en euros, ≈ +22 % pour un achat,
+  « croix de la mort » (EMA50 < EMA200) le 22/11 ; frais Kraken inchangés ; ccxt 4.5.94 sortie (on reste en 4.5.93) ; Sénat a rejeté les amendements crypto (vote final 9/12).
+  Récap au propriétaire. Notifications ntfy : installation de l'application en cours côté propriétaire (NTFY_TOPIC à confirmer).
 - **25/11/2026 (10)** — **Notifications ntfy** ajoutées (accord du propriétaire). Reste : installer l'application ntfy et régler `NTFY_TOPIC` sur Render. 105 tests.
 - **25/11/2026 (9)** — Alertes TradingView impossibles (forfait Basic : 0 alerte technique). À la place : (1) la veille hebdomadaire (dimanche 19h36,
   notification téléphone) signale désormais en tête « ⚠ SIGNAL D'ACHAT PROCHE OU ACTIF » si les conditions sont à moins de 5 % ; (2) tâche programmée
