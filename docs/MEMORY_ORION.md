@@ -84,6 +84,8 @@ Deux circuits distincts :
 - **EXP03 (11/11) : règle candidate « ORION GARDIEN v1 »** — acheteur tant que EMA20>EMA50 et prix>EMA200 (journalier),
   vente quand EMA20<EMA50, stop de protection chez Kraken. Confirmée sur ETH/EUR (+40 % quand ETH fait -5 %).
   Au 10/11/2026 : conditions NON réunies (le gardien serait en euros).
+- **EXP08 (30/11) : taille de position selon la volatilité NON ADOPTÉE** — la « cible de volatilité 40 % » fait un peu mieux sur BTC
+  (perte max -30 % au lieu de -34 %, rendement +18,9 %/an au lieu de +20,9 %) mais échoue sur ETH 2020-2023. Candidat si l'enveloppe grossit.
 - **EXP07 (30/11) : gardien baissier (vente à découvert) REJETÉ** — 0 % des réglages améliorés sur BTC et ETH ; contrôle BTC +9 %
   au lieu de +71 %, perte max -56 % au lieu de -34 %. Coût de marge Kraken BTC ≈ 22 %/an + rebonds violents. Le gardien reste en euros pendant les baisses.
 - **EXP06 (20/11) : stop de protection** — un stop proche (3 ATR, -15 %) coûte du rendement ; le seuil -20 % fixe échoue sur ETH ;
@@ -107,8 +109,8 @@ Deux circuits distincts :
    (BTC ≈ 54 800 € le 29/11 ; conditions d'achat ≈ +20 % plus haut). Le téléphone (ntfy) prévient de tout événement.
 2. **Au premier cycle réel** (achat → stop chez Kraken → vente) : le vérifier ensemble, valider les délais maker 12 h / 3 h.
 3. **Ensuite, décision du propriétaire :** enveloppe définitive.
-4. **Laboratoire pendant l'attente (sans risque) :** taille de position selon la volatilité, panier v2 BTC+ETH+BNB,
-   indicateurs AEGIS pour l'entrée, COT comme prudence. (« Gardien baissier » testé le 30/11 : **rejeté**, EXP07.)
+4. **Laboratoire pendant l'attente (sans risque) :** panier v2 BTC+ETH+BNB, indicateurs AEGIS pour l'entrée, COT comme prudence.
+   (Testés le 30/11 : « gardien baissier » **rejeté** (EXP07) ; taille selon la volatilité **non adoptée**, candidat « cible 40 % » (EXP08).)
 5. Toutes les étapes du gardien (1 à 7) sont faites : voir le tableau ci-dessus et `docs/MEMORY_ORION_COMPLET.md`.
 
 ## 4bis. Reprendre dans une nouvelle conversation
@@ -128,6 +130,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **30/11/2026 (4)** — EXP08 taille de position selon la volatilité : non adoptée (candidat « cible 40 % » gardé). Bot réel inchangé.
 - **30/11/2026 (3)** — Vérification des journaux Render (lecture seule) : bougie du 29/11 enregistrée, aucune erreur. EXP07 « gardien baissier » : rejeté. Lignes périmées du tableau d'état et « Prochaine action » corrigées (étapes 1-7 faites, mode réel).
 - **30/11/2026 (2)** — Journaux Render vérifiés par Claude (lecture seule) : bougies lues chaque nuit, aucune erreur, réconciliation OK depuis le 25/11.
   `docs/MEMORY_ORION_COMPLET.md` entièrement réécrite (version 30/11, mode réel).

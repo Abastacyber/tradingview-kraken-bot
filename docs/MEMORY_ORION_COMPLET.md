@@ -189,6 +189,7 @@ hypothèses écrites **avant** les tests, 16 réglages voisins, frais et glissem
 | EXP04a (20/11) | Taux de financement ? | Inutile, rejeté |
 | EXP04b (20/11) | Autres marchés, indicateurs « pros » ? | Robuste sur BTC, ETH, BNB ; pas sur SOL/ADA/XRP/DOGE/EUR-USD/or. Peur & Avidité, volatilité implicite inutiles ; COT en réserve |
 | EXP05 (20/11) | Diversifier ? | BTC+ETH n'aide pas (corrélation 0,81) ; BTC+ETH+BNB aide un peu (pire baisse −30 % vs −34 %) ; limit ≈ +12 points vs marché |
+| EXP08 (30/11) | Taille selon la volatilité ? | **Non adoptée** : « cible 40 % » un peu mieux sur BTC (perte max -30 % au lieu de -34 %), échoue sur ETH 2020-2023 ; candidat si l'enveloppe grossit |
 | EXP07 (30/11) | Vendre à découvert pendant les baisses ? | **Rejeté** : 0 % des réglages améliorés (BTC, ETH) ; coût de marge ≈ 22 %/an + rebonds |
 | EXP06 (22/11) | Quel stop ? | Stop proche coûteux ; −20 % fixe échoue sur ETH ; **suiveur 12 ATR** gratuit sur BTC et ETH, utile seulement en cas de panne prolongée ; verrou anti-rachat rejeté |
 
@@ -308,7 +309,6 @@ Les veilles ne peuvent pas écrire sur GitHub : à chaque séance, Claude récup
 ### Ensuite (décisions du propriétaire)
 - **Enveloppe définitive** après un cycle réel réussi. Règle : un montant dont on accepte de voir la moitié disparaître temporairement ; jamais d'argent emprunté.
 - **Laboratoire (pendant l'attente, sans risque) :**
-  - taille de position selon la volatilité ;
   - v2 : panier BTC + ETH + BNB (EXP05 ; risque propre à BNB) ;
   - indicateurs AEGIS (Bollinger, Heikin Ashi) pour l'entrée ; positions COT comme prudence.
 - **TradingView** : alertes possibles seulement avec un forfait payant (facultatif).

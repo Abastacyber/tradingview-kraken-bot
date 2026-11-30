@@ -295,3 +295,34 @@ BTC 0,01 % à l'ouverture + 0,01 % toutes les 4 h (≈ 22 %/an) ; ETH 0,02 % + 0
 - Le rôle du gardien pendant les baisses est **d'être en euros**, pas de chercher à gagner : c'est exactement ce qu'il fait.
 - Autres raisons de prudence : risque de liquidation (tout le solde Kraken peut servir de garantie), éligibilité de la marge
   pour un particulier en France non vérifiée.
+
+---
+
+## EXP08 — 30/11/2026 — Taille de position selon la volatilité
+
+Rapport : `lab/results/EXP08_taille_volatilite.md` · Script : `lab/exp08_taille_volatilite.py`
+
+**Question :** investir moins de 100 % de l'enveloppe quand le marché est agité améliore-t-il le gardien (long, stop 12 ATR, ordres limit) ?
+**Variantes fixées avant :** cible de volatilité 40 % / an, cible 60 % / an (part = cible ÷ volatilité des 30 derniers jours, plafonnée à 100 %,
+fixée le jour de l'achat), risque fixe 15 % (part = 15 % ÷ distance du stop 12 ATR). Chaque variante est comparée au 100 % ET à un
+« témoin » qui investit toujours sa part moyenne (miser moins réduit mécaniquement pertes et gains).
+**Critère :** meilleur Calmar (rendement annuel ÷ |perte max|) que le 100 % et que le témoin, étude ET contrôle, majorité des 16 réglages, BTC ET ETH.
+
+### Ce que disent les données
+
+| | BTC étude | BTC contrôle | ETH étude | ETH contrôle | Verdict |
+|---|---|---|---|---|---|
+| Cible 40 % (part moyenne 85 % BTC, 73 % ETH) | ✅ 94 % des réglages | ✅ 62 % | ❌ 0 % (vs 100 %) | ✅ 88 % | **échoue de peu** |
+| Cible 60 % (≈ 98 % investi) | ✅ | ❌ 12 % | ❌ 0 % | ✅ | ❌ (presque identique au 100 %) |
+| Risque fixe 15 % (≈ 35-40 % investi) | ❌ 12 % | ❌ 50 % | ❌ 0 % | ❌ 50 % | ❌ divise le rendement par 2 |
+
+- **Cible 40 % sur BTC** (le marché du gardien réel) : mieux sur les deux périodes, mais **gain modeste** — contrôle 2024-2026 :
+  +18,9 %/an et perte max -30 % au lieu de +20,9 %/an et -34 % ; Calmar 0,66 au lieu de 0,64.
+- Sur ETH, elle échoue en 2020-2023 : en pleine envolée très agitée, miser moins a fait rater une partie de la hausse.
+
+### Leçons
+
+- **Non adopté** (critère non rempli sur ETH ; gain sur BTC trop faible pour justifier une modification du bot réel).
+- Gardé comme **candidat** « cible de volatilité 40 % » : à revoir si l'enveloppe grossit (réduire la perte max de ≈ 4 points
+  devient plus intéressant avec un capital plus important) ou avec plus d'historique.
+- Le gardien à 100 % reste le meilleur compromis simplicité / résultat.
