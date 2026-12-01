@@ -446,3 +446,35 @@ avoir des trades gagnants ne veut pas dire être rentable.
 (≈ 22 %/an sur BTC chez Kraken) et un risque de liquidation. EXP07 : la vente à découvert dégrade le résultat. → déconseillé.
 
 **Exécution réelle :** déjà validée le 25/11 (ordre-test réel : achat, stop posé et retiré, vente, frais 0,80 % × 2, coût 0,24 €).
+
+---
+
+## EXP12 — 01/12/2026 — Règles plus rapides (famille EMA10/30) contre la famille du gardien
+
+Rapport : `lab/results/EXP12_regles_rapides.md` · Script : `lab/exp12_regles_rapides.py`
+
+**Pourquoi :** l'analyse du 30/11 montrait EMA10/30 + EMA200 meilleur sur 2024-2026, mais c'était un réglage isolé vu après coup.
+**Test :** familles de 16 réglages, réglages réels (entrée « état », sortie EMA, stop 12 ATR, limit 0,40 %).
+GARDIEN = 10-30 × 40-100 + EMA200 ; RAPIDE = 7-15 × 25-40 + EMA200 ; RAPIDE sans filtre EMA200.
+**Critère fixé avant :** ≥ 75 % de réglages gagnants (étude ET contrôle, BTC ET ETH) ET Calmar médian ≥ celui du GARDIEN partout.
+
+### Ce que disent les données (médianes)
+
+| | BTC étude | BTC contrôle | ETH étude | ETH contrôle |
+|---|---|---|---|---|
+| GARDIEN : rendement/an · perte max · Calmar | +53 % · -39 % · 1,36 | +21 % · -34 % · 0,64 | +85 % · -50 % · 1,70 | +13 % · -44 % · 0,33 |
+| RAPIDE + EMA200 | +53 % · -37 % · **1,43** | **+27 % · -29 % · 0,95** | +72 % · -46 % · 1,62 | +5 % · -41 % · 0,13 |
+| RAPIDE sans filtre | +42 % · -57 % · 0,75 | +24 % · -32 % · 0,72 | +62 % · -59 % · 1,05 | +17 % · -48 % · 0,35 |
+
+- Rythme : GARDIEN ≈ 2 achats/an, trades de 2 à 3 mois en moyenne ; RAPIDE ≈ 3 à 4 achats/an, trades d'environ 1 à 1,5 mois.
+- Robustesse : 100 % des réglages gagnants pour les deux familles sur BTC ; RAPIDE 88 % sur ETH en contrôle.
+- **Verdict selon le critère : NON ADOPTÉ** — sur ETH, la famille rapide fait moins bien (contrôle +5 %/an au lieu de +13 %).
+  **Sur BTC seul (le marché du bot réel), elle fait mieux sur les deux périodes**, avec moins de perte max.
+- Au 30/11/2026 : EMA10 (55 440 €) < EMA30 (59 967 €) et prix < EMA200 → la famille rapide serait aussi en euros.
+
+### Leçons
+
+- Le gain sur BTC est réel sur les deux périodes, mais ne se généralise pas à ETH : risque que ce soit propre à l'histoire récente du BTC.
+- Option prudente proposée : faire tourner la version rapide **en simulation en parallèle** du gardien réel pour comparer en direct,
+  sans toucher à l'argent réel.
+- Le filtre EMA200 reste utile : sans lui, la perte max augmente fortement en 2020-2023.

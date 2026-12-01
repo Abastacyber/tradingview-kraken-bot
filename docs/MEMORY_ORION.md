@@ -1,6 +1,6 @@
 # ORION — MÉMOIRE VIVANTE
 
-**Dernière mise à jour : 30/11/2026**
+**Dernière mise à jour : 01/12/2026**
 **Statut : GARDIEN RÉEL actif depuis le 25/11/2026 (enveloppe 20 €) — en euros, en attente du signal d'achat**
 
 Ce fichier est LA mémoire du projet. Il est mis à jour (avec la date) à chaque séance de travail.
@@ -84,6 +84,8 @@ Deux circuits distincts :
 - **EXP03 (11/11) : règle candidate « ORION GARDIEN v1 »** — acheteur tant que EMA20>EMA50 et prix>EMA200 (journalier),
   vente quand EMA20<EMA50, stop de protection chez Kraken. Confirmée sur ETH/EUR (+40 % quand ETH fait -5 %).
   Au 10/11/2026 : conditions NON réunies (le gardien serait en euros).
+- **EXP12 (01/12) : famille rapide EMA10/30 + EMA200** — mieux sur BTC (contrôle +27 %/an, perte max -29 % contre +21 %/-34 %),
+  3-4 achats/an au lieu de 2 ; mais moins bien sur ETH → non adoptée selon le critère. Option : simulation en parallèle (décision du propriétaire).
 - **EXP11 (30/11) : positions COT comme prudence REJETÉES** — sur BTC 2024-2026, le dosage divise le rendement par 2 (+10-12 %/an
   au lieu de +21 %) pour 4 points de perte max en moins ; le veto fait pire. Toutes les pistes en réserve sont testées.
 - **EXP10 (30/11) : panier BTC+ETH+BNB avec les réglages réels NON ADOPTÉ** — bat BTC seul sur seulement 44 % (étude) / 50 % (contrôle)
@@ -143,6 +145,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **01/12/2026** — EXP12 règles rapides EMA10/30 : meilleures sur BTC, pas sur ETH → non adoptées ; simulation en parallèle proposée. Pas de versement supplémentaire (décision du propriétaire).
 - **30/11/2026 (9)** — Le propriétaire envisage d'augmenter l'enveloppe (montant à venir). Fonction « versement » nécessaire (GO requis).
 - **30/11/2026 (8)** — Analyse « pourquoi aucun achat » (LAB_JOURNAL) : marché -29 % en 60 j, toutes les règles de tendance (même très rapides) sont vendeuses ; levier/dérivés déconseillés ; exécution réelle déjà validée le 25/11.
 - **30/11/2026 (7)** — EXP11 positions COT comme prudence : rejetées. Toutes les pistes du laboratoire en réserve sont testées ; bot réel inchangé.

@@ -189,6 +189,7 @@ hypothèses écrites **avant** les tests, 16 réglages voisins, frais et glissem
 | EXP04a (20/11) | Taux de financement ? | Inutile, rejeté |
 | EXP04b (20/11) | Autres marchés, indicateurs « pros » ? | Robuste sur BTC, ETH, BNB ; pas sur SOL/ADA/XRP/DOGE/EUR-USD/or. Peur & Avidité, volatilité implicite inutiles ; COT en réserve |
 | EXP05 (20/11) | Diversifier ? | BTC+ETH n'aide pas (corrélation 0,81) ; BTC+ETH+BNB aide un peu (pire baisse −30 % vs −34 %) ; limit ≈ +12 points vs marché |
+| EXP12 (01/12) | Règles plus rapides (EMA10/30) ? | Mieux sur BTC (+27 %/an, perte max -29 %) mais pas sur ETH → non adoptées ; simulation en parallèle proposée |
 | EXP11 (30/11) | Positions COT comme prudence ? | **Rejetées** : sur BTC 2024-2026, rendement divisé par 2 pour 4 points de perte max en moins |
 | EXP10 (30/11) | Panier BTC+ETH+BNB avec les réglages réels ? | **Non adopté** : bat BTC seul sur 44 % / 50 % des réglages ; l'avantage d'EXP05 disparaît. BTC seul confirmé |
 | EXP09 (30/11) | Indicateurs AEGIS pour le jour d'entrée ? | **Rejetés** : Heikin Ashi / MACD neutres, repli Bollinger / RSI nuisibles (ratent les débuts de tendance) |
