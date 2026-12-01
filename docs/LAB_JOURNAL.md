@@ -478,3 +478,31 @@ GARDIEN = 10-30 × 40-100 + EMA200 ; RAPIDE = 7-15 × 25-40 + EMA200 ; RAPIDE sa
 - Option prudente proposée : faire tourner la version rapide **en simulation en parallèle** du gardien réel pour comparer en direct,
   sans toucher à l'argent réel.
 - Le filtre EMA200 reste utile : sans lui, la perte max augmente fortement en 2020-2023.
+
+---
+
+## EXP13 — 01/12/2026 — Heikin Ashi comme système de tendance ou comme signal de sortie
+
+Rapport : `lab/results/EXP13_heikin_ashi.md` · Script : `lab/exp13_heikin_ashi.py`
+
+**Pourquoi :** le propriétaire utilisait Heikin Ashi pour suivre les tendances (or, eToro, début du bot). EXP09 l'avait testé seulement
+comme confirmation du jour d'achat (neutre). **Règles fixées avant :** H1 système HA (achat après N bougies HA vertes + prix > EMA 150/200/250,
+vente après N rouges, N = 1-3) ; H2 gardien + sortie après N bougies HA rouges (N = 2, 3). **Ajout après coup, signalé comme tel :**
+H3 = H2 + rachat seulement sur bougie HA verte (pour ne pas désavantager Heikin Ashi par des rachats immédiats).
+
+### Ce que disent les données (BTC, contrôle 2024-2026 ; gardien : +21 %/an, perte max -34 %, ≈ 2,5 achats/an)
+
+| Règle | Rendement/an | Perte max | Achats/an | Réglages > gardien |
+|---|---|---|---|---|
+| H1 système Heikin Ashi | -5 % | -45 % | 18 | — (33 % de réglages gagnants) |
+| H2 sortie 3 HA rouges | +7 % | -38 % | 28 | 0 % |
+| H3 sortie 3 HA rouges + rachat sur HA verte | +12 % | -31 % | 16 | 0 % |
+
+Même constat sur ETH et sur 2020-2023 : 0 % des réglages font mieux que le gardien.
+
+### Leçons
+
+- **Rejeté en règle automatique.** En journalier, les bougies HA changent de couleur trop souvent : 11 à 37 trades/an, donc beaucoup de
+  frais et de faux départs, alors que les grandes tendances du BTC durent des mois.
+- Heikin Ashi reste un bon **outil visuel** : depuis le 01/12, la bougie HA du jour (couleur, jours consécutifs, mèche basse) est
+  **affichée pour information** sur `/gardien/signal` (n'intervient dans aucune décision).

@@ -51,6 +51,8 @@ Deux circuits distincts :
 | **Ordre-test VALIDATION** | ✅ **25/11** : achat, stop et vente acceptés par Kraken (non exécutés) |
 | **Notifications téléphone (ntfy)** | ✅ **actives depuis le 30/11** (testées). Code du 25/11 : `notify.py`. Activées si `NTFY_TOPIC` est réglé sur Render (sujet long et aléatoire = mot de passe). Envoyées : achat/vente réels, stop posé/remonté/exécuté, changement de signal, changement de verdict de réconciliation (OK/ATTENTION/BLOQUANT), erreurs, redémarrage en mode réel. Uniquement sur CHANGEMENT (pas toutes les heures), jamais bloquantes. Test : `/gardien/notif-test?secret=…` ; `/health` → `notifications_telephone` |
 | **Gardien — étape 2** (horloge + journal) | **fait le 20/11** : vérification toutes les heures, `/gardien/journal` (30 derniers jours + vérifications) ; aucun ordre |
+| **Variante rapide EMA10/30 en SIMULATION parallèle** (option A du 01/12) | **en ligne le 01/12** : 2e portefeuille fictif (100 €), mêmes règles et stop 12 ATR que le gardien, réglage 10/30 ; `/gardien/comparaison` ; notification « 🧪 » à chaque opération simulée ; aucun ordre réel ; désactivable (`GARDIEN_RAPIDE_ENABLED=false`) |
+| Heikin Ashi | **affiché pour information** sur `/gardien/signal` depuis le 01/12 (aucune décision ; EXP09 + EXP13 : n'améliore pas le gardien) |
 | Laboratoire de backtest | créé le 10/11 (`lab/`), première expérience faite |
 | Persistance d'état / réconciliation Kraken | persistance ✅ (étape 4) ; **réconciliation codée le 22/11** : `/gardien/reconciliation?secret=…` (lecture seule, protégée par WEBHOOK_SECRET) compare ORION ↔ Kraken (position, euros de l'enveloppe, stop posé, ordres inconnus) → OK / ATTENTION / BLOQUANT. **Automatique depuis le 24/11** : au démarrage puis chaque heure (si clés présentes), résultat enregistré sur le disque, résumé sans montants dans `/health` et `/gardien/journal`. **Verrou** `gardien_real_orders_allowed()` : refuse tout ordre réel si simulation, pas de réconciliation, réconciliation > 2 h ou BLOQUANT — à appeler par les ordres réels de l'étape 7 (il n'y en a pas encore) |
 | Anti-doublon persistant | à faire |
@@ -84,8 +86,10 @@ Deux circuits distincts :
 - **EXP03 (11/11) : règle candidate « ORION GARDIEN v1 »** — acheteur tant que EMA20>EMA50 et prix>EMA200 (journalier),
   vente quand EMA20<EMA50, stop de protection chez Kraken. Confirmée sur ETH/EUR (+40 % quand ETH fait -5 %).
   Au 10/11/2026 : conditions NON réunies (le gardien serait en euros).
+- **EXP13 (01/12) : Heikin Ashi en système ou en sortie REJETÉ** — trop de changements de couleur (11-37 trades/an), 0 % des réglages
+  meilleurs que le gardien. Affiché pour information sur /gardien/signal.
 - **EXP12 (01/12) : famille rapide EMA10/30 + EMA200** — mieux sur BTC (contrôle +27 %/an, perte max -29 % contre +21 %/-34 %),
-  3-4 achats/an au lieu de 2 ; mais moins bien sur ETH → non adoptée selon le critère. Option : simulation en parallèle (décision du propriétaire).
+  3-4 achats/an au lieu de 2 ; mais moins bien sur ETH → non adoptée selon le critère. **Option A choisie le 01/12 : simulation en parallèle en ligne.**
 - **EXP11 (30/11) : positions COT comme prudence REJETÉES** — sur BTC 2024-2026, le dosage divise le rendement par 2 (+10-12 %/an
   au lieu de +21 %) pour 4 points de perte max en moins ; le veto fait pire. Toutes les pistes en réserve sont testées.
 - **EXP10 (30/11) : panier BTC+ETH+BNB avec les réglages réels NON ADOPTÉ** — bat BTC seul sur seulement 44 % (étude) / 50 % (contrôle)
@@ -115,18 +119,20 @@ Deux circuits distincts :
 
 1. **Rien à faire au quotidien : laisser tourner.** Le gardien réel (20 €) est en euros et attend la tendance
    (BTC ≈ 54 800 € le 29/11 ; conditions d'achat ≈ +20 % plus haut). Le téléphone (ntfy) prévient de tout événement.
-2. **Au premier cycle réel** (achat → stop chez Kraken → vente) : le vérifier ensemble, valider les délais maker 12 h / 3 h.
-3. **Décision en attente du propriétaire (30/11) : augmenter l'enveloppe** (montant annoncé « prochainement »).
+2. **Comparer pendant quelques mois** le gardien (EMA20/50) et la variante rapide simulée (EMA10/30) sur `/gardien/comparaison`,
+   puis décision du propriétaire (garder, basculer, ou rien).
+3. **Au premier cycle réel** (achat → stop chez Kraken → vente) : le vérifier ensemble, valider les délais maker 12 h / 3 h.
+4. **Décision en attente du propriétaire (30/11) : augmenter l'enveloppe** (montant annoncé « prochainement »).
    ⚠️ Changer `GARDIEN_CAPITAL_EUR` sur Render NE SUFFIT PAS : le portefeuille réel (20 €) est mémorisé sur le disque
    (`gardien_portefeuille_reel.json`, chargé par `_gardien_live_portfolio()` dans app.py). Il faut une fonction de « versement »
    (seulement si le gardien est en euros sans ordre en cours, solde Kraken vérifié, journalisé + notification) → **GO du
    propriétaire requis** (circuit de l'argent réel). Rappel donné : 9 trades sur 16 perdants (-4 à -12 %), gain venu de quelques
    grandes tendances ; règle du montant = accepter d'en voir la moitié disparaître temporairement.
-4. **Laboratoire :** pistes principales épuisées le 30/11 — « gardien baissier » **rejeté** (EXP07) ; taille selon la volatilité
+5. **Laboratoire :** pistes principales épuisées le 30/11 — « gardien baissier » **rejeté** (EXP07) ; taille selon la volatilité
    **non adoptée**, candidat « cible 40 % » (EXP08) ; indicateurs AEGIS **rejetés** (EXP09) ; panier BTC+ETH+BNB **non adopté** (EXP10).
    Positions COT comme prudence **rejetées** (EXP11). Le gardien BTC seul à 100 % est confirmé comme la meilleure configuration ;
    seul candidat gardé : « cible de volatilité 40 % » si l'enveloppe grossit.
-5. Toutes les étapes du gardien (1 à 7) sont faites : voir le tableau ci-dessus et `docs/MEMORY_ORION_COMPLET.md`.
+6. Toutes les étapes du gardien (1 à 7) sont faites : voir le tableau ci-dessus et `docs/MEMORY_ORION_COMPLET.md`.
 
 ## 4bis. Reprendre dans une nouvelle conversation
 
@@ -145,6 +151,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **01/12/2026 (2)** — Option A : variante rapide EMA10/30 en simulation parallèle + `/gardien/comparaison` ; Heikin Ashi affiché sur /gardien/signal ; EXP13 Heikin Ashi (système/sortie) rejeté. 111 tests.
 - **01/12/2026** — EXP12 règles rapides EMA10/30 : meilleures sur BTC, pas sur ETH → non adoptées ; simulation en parallèle proposée. Pas de versement supplémentaire (décision du propriétaire).
 - **30/11/2026 (9)** — Le propriétaire envisage d'augmenter l'enveloppe (montant à venir). Fonction « versement » nécessaire (GO requis).
 - **30/11/2026 (8)** — Analyse « pourquoi aucun achat » (LAB_JOURNAL) : marché -29 % en 60 j, toutes les règles de tendance (même très rapides) sont vendeuses ; levier/dérivés déconseillés ; exécution réelle déjà validée le 25/11.

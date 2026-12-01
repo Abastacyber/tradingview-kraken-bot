@@ -682,6 +682,10 @@ def _gardien_refresh() -> Dict[str, Any]:
     """Recalcule le signal à partir des bougies Kraken et met à jour le cache. Aucun ordre."""
     candles = gardien.fetch_daily_candles("XBTEUR")
     data = gardien.compute_signal(candles)
+    try:  # information seulement (n'intervient dans aucune décision)
+        data["heikin_ashi"] = gardien.heikin_ashi_info(candles)
+    except Exception as e:
+        data["heikin_ashi"] = {"disponible": False, "erreur": str(e)[:100]}
     data["calcule_a_utc"] = time.strftime("%Y-%m-%d %H:%M", time.gmtime())
     with _gardien_lock:
         _gardien_cache.update({"ts": time.time(), "data": data, "candles": candles})
@@ -740,6 +744,43 @@ def _gardien_simulate(signal: Dict[str, Any], candles: list) -> List[Dict[str, A
     return ops
 
 
+# --- Option A (01/12/2026, EXP12) : variante RAPIDE EMA10/30 + EMA200 en SIMULATION parallèle ---
+# Jamais d'ordre réel. Sert à comparer en direct avec le gardien (EMA20/50) avant toute décision du propriétaire.
+GARDIEN_RAPIDE_ENABLED = env_str("GARDIEN_RAPIDE_ENABLED", "true").lower() in ("1", "true", "yes")
+GARDIEN_RAPIDE_CAPITAL_EUR = max(0.0, env_float("GARDIEN_RAPIDE_CAPITAL_EUR", 100.0))
+GARDIEN_RAPIDE_STATE_FILE = os.path.join(GARDIEN_DATA_DIR, "gardien_portefeuille_rapide.json")
+_gardien_rapide_lock = threading.Lock()
+
+
+def _gardien_rapide_portfolio() -> Dict[str, Any]:
+    pf = gardien_sim.load(GARDIEN_RAPIDE_STATE_FILE)
+    return pf if isinstance(pf, dict) and pf else gardien_sim.new_portfolio(GARDIEN_RAPIDE_CAPITAL_EUR)
+
+
+def _gardien_rapide_simulate(candles: list) -> List[Dict[str, Any]]:
+    """Même mécanique que le portefeuille simulé du gardien (stop 12 ATR, une décision par jour clôturé),
+    avec le signal de la variante rapide."""
+    sig = gardien.variant_signal(candles)
+    ops: List[Dict[str, Any]] = []
+    with _gardien_rapide_lock:
+        pf = _gardien_rapide_portfolio()
+        ticker = gardien_sim.fetch_ticker("XBTEUR")
+        ops += gardien_sim.process_closed_days(pf, candles, gardien.atr(candles), GARDIEN_STOP_ATR_K,
+                                               GARDIEN_STOP_FEE_PCT, GARDIEN_STOP_SLIP_PCT)
+        op = gardien_sim.apply_signal(pf, sig, ticker["prix"], GARDIEN_FEE_PCT)
+        if op:
+            ops.append(op)
+        op = gardien_sim.check_intraday(pf, ticker, GARDIEN_STOP_FEE_PCT, GARDIEN_STOP_SLIP_PCT)
+        if op:
+            ops.append(op)
+        gardien_sim.save(GARDIEN_RAPIDE_STATE_FILE, pf)
+    for op in ops:
+        log.warning("[GARDIEN-RAPIDE-SIM] %s %s @ %.2f (%.2f EUR)", op["type"], op["jour"], op["prix"], op["montant_eur"])
+        notify.send("🧪 Variante rapide (simulation) : " + op["type"].split(" ")[0],
+                    f"Jour {op['jour']} à {op['prix']:.0f} €. Simulation seulement : aucun ordre réel.", 2, ["test_tube"])
+    return ops
+
+
 def _gardien_tick() -> Dict[str, Any]:
     """Une vérification de l'horloge : calcule, compare à la précédente, journalise."""
     previous = _gardien_checks[-1] if _gardien_checks else None
@@ -763,6 +804,13 @@ def _gardien_tick() -> Dict[str, Any]:
         ops = _gardien_simulate(data, _gardien_cache["candles"])  # une décision par jour clôturé + stop
         if ops:
             entry["operation_simulee"] = " + ".join(o["type"] for o in ops)
+        if GARDIEN_RAPIDE_ENABLED:  # variante rapide (simulation) : une erreur ici ne touche jamais au reste
+            try:
+                rops = _gardien_rapide_simulate(_gardien_cache["candles"])
+                if rops:
+                    entry["operation_simulee_rapide"] = " + ".join(o["type"] for o in rops)
+            except Exception as e:
+                log.warning("[GARDIEN-RAPIDE-SIM] vérification impossible : %s", e)
     except Exception as e:  # Kraken indisponible : on réessaiera à la prochaine vérification
         entry["erreur"] = str(e)[:200]
         log.warning("[GARDIEN] vérification impossible : %s", e)
@@ -903,6 +951,38 @@ def gardien_portefeuille():
     out["ordres_reels"] = "aucun (simulation)"
     out["stockage"] = _gardien_storage()
     return jsonify(out), 200
+
+
+@app.get("/gardien/comparaison")
+def gardien_comparaison():
+    """Comparaison en direct de deux portefeuilles SIMULÉS : gardien (EMA20/50) et variante rapide (EMA10/30)."""
+    try:
+        price = gardien_sim.fetch_price("XBTEUR")
+    except Exception:
+        price = None
+    with _gardien_pf_lock:
+        g = gardien_sim.summary(_gardien_portfolio(), price)
+    with _gardien_rapide_lock:
+        r = gardien_sim.summary(_gardien_rapide_portfolio(), price)
+    candles = _gardien_cache.get("candles")
+    try:
+        sig_r = gardien.variant_signal(candles) if candles else None
+    except Exception:
+        sig_r = None
+
+    def short(pf: Dict[str, Any]) -> Dict[str, Any]:
+        out = {k: pf.get(k) for k in ("cree_le_utc", "capital_initial_eur", "valeur_actuelle_eur", "resultat_depuis_debut_pct",
+                                      "en_position", "prix_entree", "stop_protection", "frais_payes_eur")}
+        out.update({"nb_operations": len(pf.get("trades", [])), "dernieres_operations": pf.get("trades", [])[-5:]})
+        return out
+
+    return jsonify({
+        "a_savoir": ("Deux portefeuilles SIMULÉS (aucun ordre réel). Ils n'ont pas démarré le même jour : comparer surtout "
+                     "les opérations à partir du 01/12/2026. Le portefeuille RÉEL suit uniquement le gardien EMA20/50."),
+        "prix_actuel": round(price, 2) if price else None,
+        "gardien_ema20_50": short(g),
+        "variante_rapide_ema10_30": dict(short(r), signal=sig_r, active=GARDIEN_RAPIDE_ENABLED),
+    }), 200
 
 
 GARDIEN_HISTORY_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "btceur_journalier.csv")

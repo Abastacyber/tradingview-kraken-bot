@@ -117,6 +117,7 @@ le signal d'ORION l'emporte sur l'affichage TradingView.
 | `/health` | État général : mode (RÉEL/simulation), clé reconnue, réconciliation (verdict + heure), ordres autorisés, stockage durable, notifications |
 | `/gardien/signal` | Signal du jour : prix, EMA20/50/200, position théorique, ce qu'il manque pour acheter |
 | `/gardien/journal` | Décisions des 30 derniers jours + vérifications horaires + résumé de réconciliation |
+| `/gardien/comparaison` | Gardien simulé (EMA20/50) **contre** variante rapide simulée (EMA10/30), en direct (option A, 01/12) |
 | `/gardien/portefeuille` | Portefeuille **simulé** (100 € fictifs, tourne en parallèle pour comparaison) |
 | `/gardien/essai/page` | **Mode d'essai** lisible : rejoue le vrai code sur une période passée (raccourcis mai 2021, 2022, 2024→), graphique gardien vs BTC |
 | `/gardien/essai?debut=AAAA-MM-JJ&fin=…` | Même chose en données brutes ; options `panne_debut`, `panne_jours`, `stop_atr`, `capital` |
@@ -189,6 +190,7 @@ hypothèses écrites **avant** les tests, 16 réglages voisins, frais et glissem
 | EXP04a (20/11) | Taux de financement ? | Inutile, rejeté |
 | EXP04b (20/11) | Autres marchés, indicateurs « pros » ? | Robuste sur BTC, ETH, BNB ; pas sur SOL/ADA/XRP/DOGE/EUR-USD/or. Peur & Avidité, volatilité implicite inutiles ; COT en réserve |
 | EXP05 (20/11) | Diversifier ? | BTC+ETH n'aide pas (corrélation 0,81) ; BTC+ETH+BNB aide un peu (pire baisse −30 % vs −34 %) ; limit ≈ +12 points vs marché |
+| EXP13 (01/12) | Heikin Ashi en système ou en sortie ? | **Rejeté** : 11-37 trades/an, 0 % des réglages meilleurs ; affiché pour information |
 | EXP12 (01/12) | Règles plus rapides (EMA10/30) ? | Mieux sur BTC (+27 %/an, perte max -29 %) mais pas sur ETH → non adoptées ; simulation en parallèle proposée |
 | EXP11 (30/11) | Positions COT comme prudence ? | **Rejetées** : sur BTC 2024-2026, rendement divisé par 2 pour 4 points de perte max en moins |
 | EXP10 (30/11) | Panier BTC+ETH+BNB avec les réglages réels ? | **Non adopté** : bat BTC seul sur 44 % / 50 % des réglages ; l'avantage d'EXP05 disparaît. BTC seul confirmé |
