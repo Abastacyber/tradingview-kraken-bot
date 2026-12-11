@@ -506,3 +506,13 @@ Même constat sur ETH et sur 2020-2023 : 0 % des réglages font mieux que le gar
   frais et de faux départs, alors que les grandes tendances du BTC durent des mois.
 - Heikin Ashi reste un bon **outil visuel** : depuis le 01/12, la bougie HA du jour (couleur, jours consécutifs, mèche basse) est
   **affichée pour information** sur `/gardien/signal` (n'intervient dans aucune décision).
+
+## THUNDER-P0 — 11/12/2026 — Coût du funding des perpétuels pour du day trading
+
+Données : archives publiques Binance (BTCUSDT, ETHUSDT perpétuels), 01/2024 → 11/2026, via `lab/data_funding.py`.
+Mesure simple, pas de stratégie testée.
+
+- Funding moyen : **0,0063 % par 8 h** (BTC) et **0,0062 %** (ETH), soit ≈ 6,9 %/an pour un acheteur qui garderait tout le temps.
+- En faveur des acheteurs 12 % (BTC) et 14 % (ETH) des jours ; 95 % des jours sous 0,05 %/jour.
+- **Leçon :** pour une position tenue quelques heures, le funding (0 à 0,006 %) est ≈ 15 fois plus petit que les frais d'ordre Kraken
+  Derivatives (0,10 % l'aller-retour en ordres immédiats). Le coût à surveiller reste frais + glissement.

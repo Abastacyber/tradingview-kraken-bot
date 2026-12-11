@@ -151,6 +151,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **11/12/2026 (3)** — THUNDER phase 0 faite (`docs/thunder/PHASE0_PLATEFORMES_2026-12-11.md`) : Kraken Derivatives EU recommandé (0,02 %/0,05 %, 16-20× moins cher que le spot), règle AMF du 19/11 (perpétuels = CFD, levier ≤ 10), funding ≈ 0,006 %/8 h. En attente : capital THUNDER, accord plateforme.
 - **11/12/2026 (2)** — Nom et GO du propriétaire : sous-projet **ORION THUNDER** (bot rapide, frais bas) lancé dans une conversation séparée, branche `orion-thunder` (jamais déployée). Nouvelle règle : mémoire datée par sous-projet à chaque fin de conversation (`docs/memoires/`).
 - **11/12/2026** — Veille du 06/12 récupérée (`docs/veille/VEILLE_2026-12-06.md`). BTC/EUR : plus bas 39 888 € (clôture 05/12), 43 582 € le 10/12. Bot vérifié : ticks réguliers, EN EUROS, 20 € intacts. En attente du propriétaire : projet PULSAR (GO phases 0-1, nom, capital), versement, alerte « mouvement de marché ».
 - **04/12/2026** — Krach du 03/12 : BTC/EUR 54 287 € → 48 821 € (-10 % en un jour), 47 476 € le 04/12, -54 % depuis le plus haut (106 276 € le 06/10/2025). Causes rapportées : sorties des ETF (≈ 6 Md$ en novembre), 1,8 Md$ de liquidations, Fed (8-9/12), alerte « quantique ».

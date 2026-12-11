@@ -17,7 +17,7 @@ Branche GitHub : `orion-thunder` (jamais déployée sur Render, ne touche jamais
   EXP01 : en 15 min, le gain moyen brut par trade (0,01 à 0,1 %) est 10 à 80 fois plus petit que le coût → perdant par construction.
 - Le scalping de 2025 : environ 57 % de trades gagnants avant frais, mais -0,9 % par trade après frais. Pas de preuve de rentabilité.
 - **Contrats à terme (futures/perpétuels)** : Kraken Pro affichait le 20/11/2026 **0,02 % maker / 0,05 % taker** au palier 1,
-  soit 15 à 40 fois moins que l'achat-vente classique (+ frais de financement à intégrer). Accès depuis la France : **à vérifier**.
+  soit 15 à 40 fois moins que l'achat-vente classique (+ frais de financement à intégrer). Accès depuis la France : **vérifié le 11/12/2026** (Kraken Derivatives EU, CySEC/MiFID ; levier ≤ 10 imposé par l'AMF depuis le 19/11/2026).
 - Le levier ne crée aucun avantage : il agrandit gains ET pertes (krach du 03/12/2026 : 2 à 4 Md$ de positions liquidées).
 - Réalisme : 1-2 €/jour = 5-10 %/jour avec 20 € (impossible), ≈ 0,05-0,1 %/jour avec 2 000 € (très ambitieux).
   Études : la grande majorité des day traders particuliers perdent (Brésil 2019 : 97 %) ; il faut un avantage MESURÉ.
@@ -26,7 +26,7 @@ Branche GitHub : `orion-thunder` (jamais déployée sur Render, ne touche jamais
 
 | Phase | Contenu | Argent |
 |---|---|---|
-| **0. Vérifier** | Plateformes à frais bas accessibles à un particulier en France : Kraken Futures (UE), autres (Binance, Bitget…), courtiers forex régulés. Frais exacts, financement, levier max, minimums, API, fiscalité FR. | 0 € |
+| **0. Vérifier** ✅ 11/12 (`PHASE0_PLATEFORMES_2026-12-11.md`) | Plateformes à frais bas accessibles à un particulier en France : Kraken Futures (UE), autres (Binance, Bitget…), courtiers forex régulés. Frais exacts, financement, levier max, minimums, API, fiscalité FR. | 0 € |
 | **1. Laboratoire** | Stratégies intraday (5 min, 15 min, 1 h) sur BTC/ETH perpétuels : indicateurs du propriétaire + stratégies classiques (cassure d'ouverture, VWAP, momentum, retour à la moyenne). Coûts réels de la plateforme retenue. **Critères fixés avant les tests.** Réponse « rentable ou pas » en quelques jours. | 0 € |
 | **2. Simulation en direct** | Seulement si la phase 1 trouve un avantage robuste : simulation sur données en direct ; avec beaucoup de trades, 2 à 4 semaines suffisent statistiquement. | 0 € |
 | **3. Micro-réel** | Petit capital, levier 1 à 2 maximum, perte maximale par jour plafonnée, arrêt automatique. | décision du propriétaire |
