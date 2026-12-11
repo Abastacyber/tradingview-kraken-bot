@@ -20,7 +20,17 @@
 4. ORION tourne EN RÉEL depuis le 25/11/2026 (enveloppe 20 €) : limiter les envois sur `feature/orion-protocol-v1` (chaque envoi redémarre le bot) ;
    tester avant tout envoi ; toute modification des ordres réels = Effort « Élevé » et accord du propriétaire.
 
+## Deux sous-projets, deux conversations, deux branches
+- **ORION GARDIEN** (bot prudent, EN RÉEL) : branche `feature/orion-protocol-v1` (déployée sur Render).
+- **ORION THUNDER** (bot rapide, day trading / scalping, décidé le 11/12/2026) : branche **`orion-thunder`**
+  (jamais déployée sur Render). Sa conversation est séparée. Plan : `docs/thunder/PLAN_ORION_THUNDER.md`.
+  Une session THUNDER ne pousse JAMAIS sur `feature/orion-protocol-v1` et ne touche jamais au bot réel.
+
 ## À la fin de chaque séance
+- **OBLIGATOIRE (demande du propriétaire, 11/12/2026) : créer un fichier mémoire daté et nommé d'après le sous-projet** :
+  `docs/memoires/MEMORY_ORION_GARDIEN_AAAA-MM-JJ.md` ou `docs/memoires/MEMORY_ORION_THUNDER_AAAA-MM-JJ.md`
+  (état, ce qui a été fait, décisions, prochaine action, aucun secret), l'envoyer au propriétaire (SendUserFile)
+  et le pousser sur la branche du sous-projet. Si un fichier du même jour existe déjà, le compléter.
 - Mettre à jour `docs/MEMORY_ORION.md` : ligne « Dernière mise à jour : JJ/MM/AAAA »,
   tableau d'état, prochaine action, et **une nouvelle ligne datée** dans le journal des mises à jour.
 - Toute expérience du laboratoire → entrée datée dans `docs/LAB_JOURNAL.md`.

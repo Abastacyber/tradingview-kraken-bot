@@ -151,6 +151,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **11/12/2026 (2)** — Nom et GO du propriétaire : sous-projet **ORION THUNDER** (bot rapide, frais bas) lancé dans une conversation séparée, branche `orion-thunder` (jamais déployée). Nouvelle règle : mémoire datée par sous-projet à chaque fin de conversation (`docs/memoires/`).
 - **11/12/2026** — Veille du 06/12 récupérée (`docs/veille/VEILLE_2026-12-06.md`). BTC/EUR : plus bas 39 888 € (clôture 05/12), 43 582 € le 10/12. Bot vérifié : ticks réguliers, EN EUROS, 20 € intacts. En attente du propriétaire : projet PULSAR (GO phases 0-1, nom, capital), versement, alerte « mouvement de marché ».
 - **04/12/2026** — Krach du 03/12 : BTC/EUR 54 287 € → 48 821 € (-10 % en un jour), 47 476 € le 04/12, -54 % depuis le plus haut (106 276 € le 06/10/2025). Causes rapportées : sorties des ETF (≈ 6 Md$ en novembre), 1,8 Md$ de liquidations, Fed (8-9/12), alerte « quantique ».
   Le gardien (réel 20 € et simulé) est en euros depuis le 06/11 (sortie à 67 989 €) → chute de ≈ -30 % évitée. Variante rapide aussi en euros. Conditions d'achat : prix > EMA200 ≈ 64 774 € (≈ +36 %). Projet « ORION PULSAR » (trading rapide, frais bas) proposé, décision du propriétaire en attente.
