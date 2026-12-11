@@ -9,6 +9,8 @@
   (stratégie, argent, passage LIVE).
 
 ## Au début de chaque séance
+0. **Sur la branche `orion-thunder` (conversation ORION THUNDER)** : lire d'abord `docs/thunder/PLAN_ORION_THUNDER.md`
+   et la dernière mémoire `docs/memoires/MEMORY_ORION_THUNDER_*.md`. Ne jamais pousser sur `feature/orion-protocol-v1`.
 1. Lire `docs/MEMORY_ORION.md` (état actuel + prochaine action).
 2. Lire la dernière entrée de `docs/LAB_JOURNAL.md` et le dernier fichier de `docs/veille/`.
 3. Récupérer la ou les veilles hebdomadaires non encore enregistrées. La veille automatique
