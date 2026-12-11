@@ -1,6 +1,6 @@
 # ORION — MÉMOIRE VIVANTE
 
-**Dernière mise à jour : 04/12/2026**
+**Dernière mise à jour : 11/12/2026**
 **Statut : GARDIEN RÉEL actif depuis le 25/11/2026 (enveloppe 20 €) — en euros, en attente du signal d'achat**
 
 Ce fichier est LA mémoire du projet. Il est mis à jour (avec la date) à chaque séance de travail.
@@ -151,6 +151,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **11/12/2026** — Veille du 06/12 récupérée (`docs/veille/VEILLE_2026-12-06.md`). BTC/EUR : plus bas 39 888 € (clôture 05/12), 43 582 € le 10/12. Bot vérifié : ticks réguliers, EN EUROS, 20 € intacts. En attente du propriétaire : projet PULSAR (GO phases 0-1, nom, capital), versement, alerte « mouvement de marché ».
 - **04/12/2026** — Krach du 03/12 : BTC/EUR 54 287 € → 48 821 € (-10 % en un jour), 47 476 € le 04/12, -54 % depuis le plus haut (106 276 € le 06/10/2025). Causes rapportées : sorties des ETF (≈ 6 Md$ en novembre), 1,8 Md$ de liquidations, Fed (8-9/12), alerte « quantique ».
   Le gardien (réel 20 € et simulé) est en euros depuis le 06/11 (sortie à 67 989 €) → chute de ≈ -30 % évitée. Variante rapide aussi en euros. Conditions d'achat : prix > EMA200 ≈ 64 774 € (≈ +36 %). Projet « ORION PULSAR » (trading rapide, frais bas) proposé, décision du propriétaire en attente.
 - **01/12/2026 (2)** — Option A : variante rapide EMA10/30 en simulation parallèle + `/gardien/comparaison` ; Heikin Ashi affiché sur /gardien/signal ; EXP13 Heikin Ashi (système/sortie) rejeté. 111 tests.
