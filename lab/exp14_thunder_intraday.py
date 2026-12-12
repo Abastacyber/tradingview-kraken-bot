@@ -207,7 +207,7 @@ def simulate(df, sig, funding_bar, cost):
     tid = np.cumsum(change)
     mask = p != 0
     if not mask.any():
-        return pd.Series(net, index=df.index), pd.DataFrame(columns=["start", "bars", "side", "gross", "net"])
+        return pd.Series(net, index=df.index), pd.DataFrame({"start": pd.Series(dtype=int), "bars": pd.Series(dtype=int), "side": pd.Series(dtype=float), "gross": pd.Series(dtype=float), "net": pd.Series(dtype=float), "time": pd.Series(dtype="datetime64[ns, UTC]")})
     g = pd.DataFrame({"tid": tid[mask], "gross": gross_bar[mask], "i": np.arange(len(p))[mask], "side": p[mask]})
     t = g.groupby("tid").agg(start=("i", "first"), bars=("i", "size"), side=("side", "first"), gross=("gross", "sum"))
     t["net"] = t["gross"] - 2 * cost
