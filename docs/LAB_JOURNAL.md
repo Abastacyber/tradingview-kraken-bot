@@ -516,3 +516,18 @@ Mesure simple, pas de stratégie testée.
 - En faveur des acheteurs 12 % (BTC) et 14 % (ETH) des jours ; 95 % des jours sous 0,05 %/jour.
 - **Leçon :** pour une position tenue quelques heures, le funding (0 à 0,006 %) est ≈ 15 fois plus petit que les frais d'ordre Kraken
   Derivatives (0,10 % l'aller-retour en ordres immédiats). Le coût à surveiller reste frais + glissement.
+
+## EXP14 — 12/12/2026 — THUNDER phase 1 : day trading sur perpétuels BTC/ETH (Kraken Derivatives EU)
+
+Rapport : `lab/results/EXP14_thunder_intraday.md` · Scripts : `lab/exp14_thunder_intraday.py`, `lab/exp14a_marches.py`
+Critères fixés AVANT les tests : `docs/thunder/PHASE1_CRITERES.md` (validés par le propriétaire le 12/12).
+
+- **1 080 variantes** (Heikin Ashi, MACD, Connors RSI, Bollinger retour/cassure, cassure d'ouverture, VWAP ×2, momentum ;
+  achat seul et achat + vente ; 5 min, 15 min, 1 h ; BTC, ETH), coût 0,14 %/aller-retour + funding réel, fermeture chaque soir.
+- **Aucune ne remplit les critères.** 4 / 1 076 positives en contrôle 2024-2026 (niveau du hasard).
+- Gain brut moyen par trade ≈ 0 en 5-15 min (-0,001 % à +0,006 %), +0,01 à +0,02 % en 1 h, contre 0,14 % de coût.
+- Moins mauvais (non validé) : ETH 1 h cassure Bollinger 30/2,5 achat seul +41,6 % en contrôle, mais voisins perdants (plateau 22 %).
+- **Marchés (EXP14a)** : rapport amplitude journalière / coût = 26 (BTC), 33 (ETH, SOL, XRP), **11 (or XAU chez Kraken)**.
+  L'or est listé chez Kraken (PF_XAUUSD) mais 2,5-3× moins favorable que les cryptos vis-à-vis des frais.
+- **Leçon :** même avec des frais 16-20× plus bas, le day trading court ne laisse aucun avantage net. Plus l'horizon est long,
+  moins les frais pèsent. → Pas de phase 2, 0 € engagé.

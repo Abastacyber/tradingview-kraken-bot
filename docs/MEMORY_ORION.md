@@ -151,6 +151,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **12/12/2026 (2)** — THUNDER phase 1 (EXP14) : 1 080 variantes intraday BTC/ETH sur perpétuels Kraken, **aucune rentable net de frais** → pas de phase 2, 0 €. Or listé chez Kraken (PF_XAUUSD) mais ratio mouvement/coût 2,5-3× plus faible. En attente : choix de piste (horizons plus longs / or chez un courtier / arrêt).
 - **12/12/2026** — THUNDER : propriétaire OK pour Kraken Derivatives EU, capital ≈ 100 €. Accès `futures.kraken.com` ouvert. Critères de la phase 1 écrits avant les tests (`docs/thunder/PHASE1_CRITERES.md`).
 - **11/12/2026 (3)** — THUNDER phase 0 faite (`docs/thunder/PHASE0_PLATEFORMES_2026-12-11.md`) : Kraken Derivatives EU recommandé (0,02 %/0,05 %, 16-20× moins cher que le spot), règle AMF du 19/11 (perpétuels = CFD, levier ≤ 10), funding ≈ 0,006 %/8 h. En attente : capital THUNDER, accord plateforme.
 - **11/12/2026 (2)** — Nom et GO du propriétaire : sous-projet **ORION THUNDER** (bot rapide, frais bas) lancé dans une conversation séparée, branche `orion-thunder` (jamais déployée). Nouvelle règle : mémoire datée par sous-projet à chaque fin de conversation (`docs/memoires/`).

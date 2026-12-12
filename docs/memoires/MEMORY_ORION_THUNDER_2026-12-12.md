@@ -16,12 +16,22 @@
 - Réalisme expliqué : avec 100 €, 0,1 %/jour (déjà exceptionnel) = 0,10 €/jour ; 1 €/jour = 1 %/jour = irréaliste.
 - Aucun argent, aucun compte, aucune clé API. Rien touché sur `feature/orion-protocol-v1`.
 
-## Prochaine action
+## Suite de la séance (12/12) — phase 1 FAITE
 
-1. Le propriétaire relit les critères (il peut en demander d'autres AVANT le lancement).
-2. Écrire et lancer `lab/exp14_thunder_intraday.py` → rapport `lab/results/EXP14_thunder_intraday.md` + entrée LAB_JOURNAL.
+- Propriétaire : critères validés, rester sur BTC/ETH (pas de forex), et regarder quel marché est le meilleur, **or compris**
+  (il a plusieurs années d'expérience du trading de l'or).
+- **EXP14** (`lab/results/EXP14_thunder_intraday.md`) : 1 080 variantes, **aucune ne passe les critères** ; 4/1 076 positives en contrôle.
+  Gain brut par trade ≈ 0 en 5-15 min, ≈ 0,01-0,02 % en 1 h, contre 0,14 % de coût. Moins mauvais : ETH 1 h cassure Bollinger (non robuste).
+- **EXP14a** (marchés) : ratio amplitude/coût = BTC 26, ETH/SOL/XRP 33, **or (PF_XAUUSD) 11**. L'or est listé chez Kraken mais
+  2,5-3× moins favorable ; mouvements horaires de l'or plutôt « qui reviennent » (retour à la moyenne).
+- Conformément à la règle : **pas de phase 2, 0 € engagé.**
+
+## Prochaine action (décision du propriétaire)
+
+1. Piste A : horizons plus longs (4 h, swing 1-5 jours) sur perpétuels Kraken, achat ET vente — mêmes critères, à fixer avant.
+2. Piste B : l'or chez un courtier régulé à écart très bas (CFD or), avec l'expérience du propriétaire — phase 0 courte à faire d'abord.
+3. Piste C : arrêter THUNDER, se concentrer sur le GARDIEN.
 
 ## En attente du propriétaire
 
-- Validation des critères de la phase 1.
-- Forex EUR/USD en comparaison : oui / non (pas encore répondu).
+- Choix entre les pistes A, B, C.

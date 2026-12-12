@@ -27,7 +27,7 @@ Branche GitHub : `orion-thunder` (jamais déployée sur Render, ne touche jamais
 | Phase | Contenu | Argent |
 |---|---|---|
 | **0. Vérifier** ✅ 11/12 (`PHASE0_PLATEFORMES_2026-12-11.md`) | Plateformes à frais bas accessibles à un particulier en France : Kraken Futures (UE), autres (Binance, Bitget…), courtiers forex régulés. Frais exacts, financement, levier max, minimums, API, fiscalité FR. | 0 € |
-| **1. Laboratoire** | Stratégies intraday (5 min, 15 min, 1 h) sur BTC/ETH perpétuels : indicateurs du propriétaire + stratégies classiques (cassure d'ouverture, VWAP, momentum, retour à la moyenne). Coûts réels de la plateforme retenue. **Critères fixés avant les tests.** Réponse « rentable ou pas » en quelques jours. | 0 € |
+| **1. Laboratoire** ❌ 12/12 : aucun avantage (EXP14) | Stratégies intraday (5 min, 15 min, 1 h) sur BTC/ETH perpétuels : indicateurs du propriétaire + stratégies classiques (cassure d'ouverture, VWAP, momentum, retour à la moyenne). Coûts réels de la plateforme retenue. **Critères fixés avant les tests.** Réponse « rentable ou pas » en quelques jours. | 0 € |
 | **2. Simulation en direct** | Seulement si la phase 1 trouve un avantage robuste : simulation sur données en direct ; avec beaucoup de trades, 2 à 4 semaines suffisent statistiquement. | 0 € |
 | **3. Micro-réel** | Petit capital, levier 1 à 2 maximum, perte maximale par jour plafonnée, arrêt automatique. | décision du propriétaire |
 
