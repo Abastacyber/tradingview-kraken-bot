@@ -248,7 +248,7 @@ def random_benchmark(df, trades, mode, cost, n_sim=1000):
 
 def load_asset(sym, tf):
     base = data.load("5m", start=(2020, 1), end=(2026, 11), sym=sym)
-    df = base if tf == "5m" else data.resample(base, tf)
+    df = base if tf == "5m" else data.resample(base, {"15m": "15min", "1h": "1h"}[tf])
     df = df.dropna()
     fd = data_funding.load(sym, start=(2020, 1), end=(2026, 11))           # somme journalière
     bars_per_day = 1440 / TFS[tf]
@@ -259,7 +259,13 @@ def load_asset(sym, tf):
 
 def main():
     rows, plateau_rows, finals = [], [], []
+    cache_dir = os.path.join(HERE, "data", "exp14_cache"); os.makedirs(cache_dir, exist_ok=True)
     for sym, tf in itertools.product(ASSETS, TFS):
+        ck = os.path.join(cache_dir, f"{sym}_{tf}.pkl")
+        if os.path.exists(ck):                       # reprise : combinaison déjà calculée
+            r_, f_ = pd.read_pickle(ck); rows += r_; finals += f_
+            print(f"{sym} {tf}: repris du cache", flush=True); continue
+        n_rows, n_fin = len(rows), len(finals)
         df, fb = load_asset(sym, tf)
         print(f"{sym} {tf}: {len(df)} bougies", flush=True)
         ctx: dict = {}
@@ -307,6 +313,7 @@ def main():
                                **crit, "TOUS": all(crit.values())})
                 print(f"  {fam:18s} {mode:9s} best={params} ctrl={s_ct['total_%']:8.1f}% pf={s_ct['pf']:.2f} "
                       f"plateau={plateau:5.1f}% critères={sum(crit.values())}/8", flush=True)
+        pd.to_pickle((rows[n_rows:], finals[n_fin:]), ck)
     out = os.path.join(HERE, "results")
     os.makedirs(out, exist_ok=True)
     pd.DataFrame(rows).to_csv(os.path.join(out, "EXP14_toutes_variantes.csv"), index=False)
