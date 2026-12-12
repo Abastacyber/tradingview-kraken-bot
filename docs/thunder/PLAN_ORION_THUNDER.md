@@ -42,4 +42,6 @@ Branche GitHub : `orion-thunder` (jamais déployée sur Render, ne touche jamais
 
 ## Questions ouvertes pour le propriétaire
 
-- Capital envisagé à terme pour THUNDER (pour fixer des objectifs réalistes).
+- ~~Capital envisagé~~ → **≈ 100 €** (12/12/2026). Plateforme : **Kraken Derivatives EU** (12/12/2026).
+- Critères de la phase 1 : `docs/thunder/PHASE1_CRITERES.md` (à valider).
+- Forex EUR/USD en comparaison : oui / non ?
