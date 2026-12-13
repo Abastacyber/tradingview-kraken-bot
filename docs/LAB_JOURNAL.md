@@ -542,3 +542,14 @@ Rapport : `lab/results/EXP15_levier_proprio.md` · Script : `lab/exp15_levier_pr
   et la même méthode perdait en 2020-2023 (-7 à -21 %). Pas d'avantage prouvé.
 - Levier sur 100 € : cryptos 2 h levier 5 → 7/10 ruinées ; or levier 10 → 625 € en 2024-2026 mais 19 € en 2020-2023 (pertes max 63-89 %).
 - **Leçon :** le levier amplifie la tendance du marché et les frais, il ne crée pas d'avantage. Pas d'argent réel.
+
+## EXP16 — 13/12/2026 — L'or en journalier avec la méthode du propriétaire
+
+Rapport : `lab/results/EXP16_or_journalier.md` · Script : `lab/exp16_or_journalier.py` · Critères avant : `docs/thunder/EXP16_CRITERES_OR_JOURNALIER.md`
+Données : Yahoo GC=F (or COMEX), journalier 2000 → 11/2026 (nouvel accès `query1.finance.yahoo.com`, accepté par le propriétaire).
+
+- **0 / 14 stratégie passe les 9 critères.**
+- Méthode du propriétaire, achat seul : +8 % (2000-2015), **-2 % (2016-2026)** avec frais CFD (0,03 % + 0,02 %/nuit) ; sans frais de nuit +48 % / +24 %.
+- Acheter-garder l'or : +287 % / +245 % (sans frais de nuit) ; en CFD +26 % / +55 %. → La méthode fait 10× moins bien que garder ; les frais de nuit mangent l'avantage.
+- Levier 5 : 100 € → 29-33 € ; levier 10 : 0 €.
+- **Leçon :** l'or a payé par sa tendance de fond ; les CFD ne conviennent pas à une détention longue. Bilan THUNDER (EXP14-16) : aucun avantage mesuré.

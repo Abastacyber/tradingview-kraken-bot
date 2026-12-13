@@ -40,6 +40,10 @@ Branche GitHub : `orion-thunder` (jamais déployée sur Render, ne touche jamais
 - Ne jamais pousser sur `feature/orion-protocol-v1` ; ne jamais modifier le bot réel ORION GARDIEN.
 - À chaque fin de conversation : `docs/memoires/MEMORY_ORION_THUNDER_AAAA-MM-JJ.md` (daté), envoyé au propriétaire et poussé sur `orion-thunder`.
 
+## Bilan au 13/12/2026
+
+EXP14 (day trading BTC/ETH), EXP15 (méthode du propriétaire 1-2 h, 10 cryptos + or, levier), EXP16 (or journalier) : **aucun avantage mesuré**. Aucun argent engagé.
+
 ## Questions ouvertes pour le propriétaire
 
 - ~~Capital envisagé~~ → **≈ 100 €** (12/12/2026). Plateforme : **Kraken Derivatives EU** (12/12/2026).

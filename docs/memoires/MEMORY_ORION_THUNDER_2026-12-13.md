@@ -37,6 +37,13 @@ Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
 - Forex non testé : Dukascopy bloqué (limitation d'accès) → autre source à trouver.
 - Conformément à la règle : **pas d'argent réel**.
 
+## Suite (13/12) — EXP16 : or en journalier, méthode du propriétaire
+
+- Accès `query1.finance.yahoo.com` ajouté (accepté par le propriétaire) : or COMEX journalier 2000 → 2026.
+- **EXP16** (`lab/results/EXP16_or_journalier.md`) : **0 / 14 stratégie passe les critères.** Méthode du propriétaire achat seul : -2 % sur 2016-2026
+  (frais CFD inclus), +24 % sans frais de nuit, contre +245 % en acheter-garder. Levier 5 → 29 € ; levier 10 → 0 €.
+- **Bilan THUNDER (EXP14-16) : aucun avantage mesuré**, ni en day trading, ni en 1-2 h, ni en journalier sur l'or, avec ou sans levier.
+
 ## Prochaine action
 
 1. Validation du plan par le propriétaire (+ réponses aux questions ci-dessous).
@@ -48,4 +55,4 @@ Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
 - GO sur le plan et les critères de la phase 1 bis.
 - Accepte-t-il de garder une position la nuit / quelques jours (frais de nuit) ?
 - Sur eToro web : la ligne « API Key Management » apparaît-elle (Réglages → Trading) ? Ne PAS créer de clé.
-- Choix de la suite après EXP15 (voir réponse du 13/12) : or en suivi de tendance plus long (4 h / journalier), forex quand les données seront là, simulation sans argent de la méthode, ou pause de THUNDER.
+- Choix de la suite après EXP16 : forex (données Yahoo désormais accessibles), simulation sans argent de la méthode sur compte démo, pause de THUNDER, ou idée « or en détention longue » à étudier côté GARDIEN.
