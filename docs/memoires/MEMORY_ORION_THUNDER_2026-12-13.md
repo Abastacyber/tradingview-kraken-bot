@@ -16,6 +16,17 @@
 - Accès réseau `datafeed.dukascopy.com` ajouté (accepté par le propriétaire) : 1 téléchargement réussi puis limitation d'accès (429 / coupures) → à réessayer lentement.
 - 0 € engagé, aucun compte, aucune clé. Rien touché sur `feature/orion-protocol-v1`.
 
+## Suite (13/12) — analyse des frais avec 100 € et eToro
+
+Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
+- **eToro a désormais une API publique** (ouvrir/fermer des positions, démo et réel, clés créées sur le site web dans
+  Réglages → Trading → API Key Management, compte vérifié). Un bot entièrement automatique chez eToro est donc techniquement possible
+  (ce n'était pas le cas lors du premier projet). Éligibilité France à confirmer par le propriétaire (sans créer de clé).
+- **Mais avec 100 €** : eToro impose ≈ 1 000 $ d'exposition minimum sur l'or et les devises → levier ≈ 10 (contraire à la règle levier 1-2) ;
+  crypto chez eToro ≈ 2 % l'aller-retour (exclu). IG : contrat forex minimum ≈ 2 500-5 000 €. IBKR : 2 $ minimum par ordre.
+  → **Seul Kraken perpétuels permet de trader à levier 1 avec 100 €.** Forex / or à levier 1 = ≈ 1 000 € chez eToro.
+- Proposition : EXP15 en deux volets (Kraken 10 cryptos = jouable avec 100 € ; forex + or aux coûts eToro = « est-ce que ça vaudrait le coup plus tard »).
+
 ## Prochaine action
 
 1. Validation du plan par le propriétaire (+ réponses aux questions ci-dessous).
@@ -26,4 +37,5 @@
 
 - GO sur le plan et les critères de la phase 1 bis.
 - Accepte-t-il de garder une position la nuit / quelques jours (frais de nuit) ?
-- A-t-il toujours son compte eToro (pour lire les écarts réels de l'or et d'EUR/USD) ?
+- Sur eToro web : la ligne « API Key Management » apparaît-elle (Réglages → Trading) ? Ne PAS créer de clé.
+- GO pour EXP15 en deux volets (Kraken cryptos + forex/or aux coûts eToro) ?
