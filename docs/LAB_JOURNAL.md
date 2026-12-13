@@ -506,3 +506,36 @@ Même constat sur ETH et sur 2020-2023 : 0 % des réglages font mieux que le gar
   frais et de faux départs, alors que les grandes tendances du BTC durent des mois.
 - Heikin Ashi reste un bon **outil visuel** : depuis le 01/12, la bougie HA du jour (couleur, jours consécutifs, mèche basse) est
   **affichée pour information** sur `/gardien/signal` (n'intervient dans aucune décision).
+
+---
+
+## EXP20 — 13/12/2026 — Gardien + or 50/50 en conditions réelles (variante C choisie par le propriétaire)
+
+Rapport : `lab/results/EXP20_gardien_or_5050.md` · Script : `lab/exp20_gardien_or_5050.py` · Origine : EXP18 (branche `orion-thunder`).
+
+**Test :** gardien BTC exact du bot réel (16 réglages) + or = PAXG Kraken (achat 0,40 %, pas de frais de garde ; historique or COMEX en euros) ;
+rééquilibrage = 2 ordres à 0,40 % sur la somme déplacée. **Critères fixés avant :** (1) perte max réduite d'1/3 sur ≥ 75 % des réglages,
+deux périodes ; (2) Calmar ≥ gardien seul sur la majorité, deux périodes ; (3) résistance si l'or refait 2012-2014 pendant le contrôle.
+
+### Ce que disent les données (médianes)
+
+| | Étude 2020-2023 | Contrôle 2024-11/2026 |
+|---|---|---|
+| Gardien seul | +64 %/an · perte max -39 % · Calmar 1,63 | +19 %/an · -34 % · 0,59 |
+| **50/50 rééquilibré chaque année** (choisi) | +37 %/an · **-24 %** · 1,63 | **+22 %/an · -17 % · 1,34** |
+| **50/50 si écart > 10 points (vérifié chaque mois)** | +36 %/an · **-18 %** · **2,01** | +21 %/an · **-18 %** · 1,13 |
+| 50/50 sans rééquilibrage | +42 %/an · -31 % · 1,32 | +21 %/an · -18 % · 1,13 |
+
+- Critère 1 (protection) : ✅ (94 % / 100 %). Critère 2 (Calmar) : ❌ de peu en étude (44 %), ✅ en contrôle (100 %). Critère 3 (or type 2012-2014) : ✅
+  (perte max -23 % au lieu de -34 %, rendement +9,7 %/an).
+- La variante **« rééquilibrer seulement si l'écart dépasse 10 points »** (listée avant les tests comme information) remplit les 3 critères :
+  100 % des réglages sur les deux périodes, perte max ≈ -18 %. ≈ 1 rééquilibrage par an (7 en 6,4 ans).
+- **PAXG Kraken fidèle à l'or** : +36,6 % contre +38,1 % pour l'or en euros (12/2024 → 12/2026), écart ≈ -0,55 %/an.
+
+### Leçons
+
+- La variante C tient ses promesses : **perte max divisée par 2**, rendement équivalent ou meilleur depuis 2024 ; en plein boom crypto (2020-2021),
+  elle rapporte moins que le gardien seul (c'est le prix de la protection).
+- Recommandation : rééquilibrer **quand l'écart dépasse 10 points** plutôt qu'à date fixe (meilleur sur tous les critères).
+- ⚠️ Pratique : avec 20 €, un rééquilibrage déplacerait ≈ 2 € (< minimum Kraken ≈ 4 € pour le PAXG) → il faut une enveloppe d'au moins ≈ 50-100 €
+  pour que le rééquilibrage soit possible en réel.

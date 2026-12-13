@@ -1,6 +1,6 @@
 # ORION — MÉMOIRE VIVANTE
 
-**Dernière mise à jour : 11/12/2026**
+**Dernière mise à jour : 13/12/2026**
 **Statut : GARDIEN RÉEL actif depuis le 25/11/2026 (enveloppe 20 €) — en euros, en attente du signal d'achat**
 
 Ce fichier est LA mémoire du projet. Il est mis à jour (avec la date) à chaque séance de travail.
@@ -86,6 +86,9 @@ Deux circuits distincts :
 - **EXP03 (11/11) : règle candidate « ORION GARDIEN v1 »** — acheteur tant que EMA20>EMA50 et prix>EMA200 (journalier),
   vente quand EMA20<EMA50, stop de protection chez Kraken. Confirmée sur ETH/EUR (+40 % quand ETH fait -5 %).
   Au 10/11/2026 : conditions NON réunies (le gardien serait en euros).
+- **EXP20 (13/12) : GARDIEN + OR 50/50 (variante C choisie par le propriétaire)** — perte max divisée par 2 (-17 à -24 % au lieu de -34 à -39 %),
+  rendement équivalent depuis 2024 ; meilleur réglage : rééquilibrer si l'écart dépasse 10 points (3 critères ✅). Support : PAXG Kraken (fidèle à l'or).
+  Avec 20 €, rééquilibrage impossible (minimum Kraken ≈ 4 €) → enveloppe ≥ 50-100 € nécessaire en réel.
 - **EXP13 (01/12) : Heikin Ashi en système ou en sortie REJETÉ** — trop de changements de couleur (11-37 trades/an), 0 % des réglages
   meilleurs que le gardien. Affiché pour information sur /gardien/signal.
 - **EXP12 (01/12) : famille rapide EMA10/30 + EMA200** — mieux sur BTC (contrôle +27 %/an, perte max -29 % contre +21 %/-34 %),
@@ -151,6 +154,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **13/12/2026** — Passation THUNDER → GARDIEN : l'or en détention longue. **Le propriétaire choisit la variante C (50/50 gardien + or).** EXP20 en conditions réelles : protection ✅ ; recommandation : rééquilibrage si écart > 10 points. Prochaine étape proposée : simulation en parallèle dans le bot (aucun ordre réel).
 - **11/12/2026 (2)** — Nom et GO du propriétaire : sous-projet **ORION THUNDER** (bot rapide, frais bas) lancé dans une conversation séparée, branche `orion-thunder` (jamais déployée). Nouvelle règle : mémoire datée par sous-projet à chaque fin de conversation (`docs/memoires/`).
 - **11/12/2026** — Veille du 06/12 récupérée (`docs/veille/VEILLE_2026-12-06.md`). BTC/EUR : plus bas 39 888 € (clôture 05/12), 43 582 € le 10/12. Bot vérifié : ticks réguliers, EN EUROS, 20 € intacts. En attente du propriétaire : projet PULSAR (GO phases 0-1, nom, capital), versement, alerte « mouvement de marché ».
 - **04/12/2026** — Krach du 03/12 : BTC/EUR 54 287 € → 48 821 € (-10 % en un jour), 47 476 € le 04/12, -54 % depuis le plus haut (106 276 € le 06/10/2025). Causes rapportées : sorties des ETF (≈ 6 Md$ en novembre), 1,8 Md$ de liquidations, Fed (8-9/12), alerte « quantique ».
