@@ -588,3 +588,13 @@ Analyse : `docs/thunder/ANALYSE_ETORO_ET_AFYH_GOLD_2026-12-13.md` · Rapport : `
   rejoué sur PAXG 2020-2026 : -72 % à -100 % ; 0 % des 27 réglages voisins positifs ; levier 20 → 0 €.
 - **Leçon :** le relevé réel confirme le laboratoire — pas d'avantage dans les signaux ; le côté achat a profité de la hausse de l'or,
   la vente à découvert et le levier 20 ont fait les pertes.
+
+## EXP20 — 13/12/2026 — « Gardien baissier » sur perpétuels (EXP07 avec les coûts Kraken Derivatives EU)
+
+Rapport : `lab/results/EXP20_gardien_baissier_perp.md` · Script : `lab/exp20_gardien_baissier_perp.py` · Critère avant : `docs/thunder/EXP20_CRITERES_GARDIEN_BAISSIER_PERP.md`
+
+- Côté vendeur sur perpétuel (maker 0,02 %, funding reçu) au lieu de la marge Kraken (≈ 22 %/an) : **REJETÉ, 0 % des réglages améliorés**
+  (BTC et ETH, scénarios base / prudent / sévère).
+- BTC contrôle : +63 % (contre +9 % avec la marge classique) mais perte max -53 % au lieu de -34 % pour le gardien seul (+66 %).
+  Gagne en 2022/2025/2026, perd en 2021/2023 (rebonds).
+- **Leçon :** les frais n'étaient pas le seul obstacle ; les rebonds des marchés baissiers aggravent la perte max. Le gardien reste en euros pendant les baisses.

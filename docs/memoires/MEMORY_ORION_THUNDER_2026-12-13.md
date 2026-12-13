@@ -73,6 +73,14 @@ Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
   MiCA incertain ; décisions C ou D, support, montant ; étapes labo → simulation parallèle → réel avec GO). Message envoyé à la session GARDIEN.
 - THUNDER : bilan EXP14-17, 19 = aucun avantage mesuré ; THUNDER en pause de fait.
 
+## Suite (13/12) — autocritique + EXP20 : gardien baissier sur perpétuels
+
+- Autocritique faite avec le propriétaire : 61 % de trades gagnants sur eToro mais PF 0,94 (perte moyenne 1,7× le gain moyen) → non rentable ;
+  scalping Kraken 2025 : 57 % gagnants mais -0,9 %/trade après frais. Changer de plateforme ou augmenter le capital ne règle pas l'absence d'avantage.
+- **EXP20** (`lab/results/EXP20_gardien_baissier_perp.md`) : gardien + côté vendeur sur perpétuel, levier 1 → **REJETÉ** (0 % des réglages) ;
+  les perpétuels règlent les coûts (BTC contrôle +63 % au lieu de +9 % en EXP07) mais la perte max s'aggrave (-53 % au lieu de -34 %).
+- Seule piste restante : l'or en détention longue côté GARDIEN (passation faite). THUNDER en pause.
+
 ## Prochaine action
 
 1. Validation du plan par le propriétaire (+ réponses aux questions ci-dessous).
