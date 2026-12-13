@@ -49,3 +49,11 @@
 - THUNDER a testé taux réels + dollar comme filtre pour l'or (`lab/results/EXP21_or_taux_dollar.md`, branche `orion-thunder`) : **rejeté**,
   garder l'or fait mieux → renforce la variante C. Numérotation : prochaine expérience GARDIEN = **EXP22**.
 - Souhait du propriétaire : raisonner sur l'architecture actuelle ; les essais passés (eToro, Kraken) servent d'information.
+
+## Second message de THUNDER (13/12)
+
+- EXP22 (branche `orion-thunder`) : données de la blockchain comme filtres du gardien → **les 4 rejetées** (0 à 19 % des réglages).
+  MVRV BTC = 0,93 au 12/12 (zone de capitulation, information seulement, pas un signal du gardien).
+- **Esprit du projet (propriétaire) : ne pas anticiper ; réagir vite sur confirmation, avec stop-loss et take-profit pour sécuriser.**
+- Le take-profit (prise de bénéfice partielle ou totale) n'a jamais été testé sur le gardien → candidat EXP23, critères à fixer avant.
+- Pistes hors prix restantes : flux ETF, taux réels/dollar pour le BTC, liquidité mondiale, régime de volatilité.
