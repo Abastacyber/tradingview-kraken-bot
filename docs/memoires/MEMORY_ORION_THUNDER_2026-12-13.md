@@ -81,6 +81,12 @@ Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
   les perpétuels règlent les coûts (BTC contrôle +63 % au lieu de +9 % en EXP07) mais la perte max s'aggrave (-53 % au lieu de -34 %).
 - Seule piste restante : l'or en détention longue côté GARDIEN (passation faite). THUNDER en pause.
 
+## DÉCISION FINALE DU 13/12/2026
+
+**Le propriétaire met ORION THUNDER EN PAUSE et passe au GARDIEN.**
+Bilan : EXP14 à EXP20 + relevé eToro → aucune stratégie rapide rentable net de frais ; vente à découvert rejetée ; levier rejeté.
+Pour relancer THUNDER un jour : nouvelle idée précise, critères fixés avant, même méthode (laboratoire, 0 €).
+
 ## Prochaine action
 
 1. Validation du plan par le propriétaire (+ réponses aux questions ci-dessous).

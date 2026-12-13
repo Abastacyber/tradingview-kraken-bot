@@ -1,5 +1,7 @@
 # ORION THUNDER — plan du projet
 
+> **EN PAUSE depuis le 13/12/2026** (décision du propriétaire). Bilan : EXP14-EXP20 et relevé eToro, aucun avantage mesuré. Suite : GARDIEN (or en détention longue, `PASSATION_GARDIEN_OR_2026-12-13.md`).
+
 **Créé le 11/12/2026** · Sous-projet d'ORION, décidé et nommé par le propriétaire.
 Branche GitHub : `orion-thunder` (jamais déployée sur Render, ne touche jamais au bot réel ORION GARDIEN).
 

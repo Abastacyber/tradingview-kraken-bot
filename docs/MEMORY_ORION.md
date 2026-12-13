@@ -151,6 +151,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **13/12/2026 (10)** — **ORION THUNDER mis en PAUSE** par le propriétaire (aucune stratégie rapide rentable, EXP14-20). Retour au GARDIEN : reprendre la passation de l'or (`docs/thunder/PASSATION_GARDIEN_OR_2026-12-13.md`, branche orion-thunder).
 - **13/12/2026 (9)** — EXP20 (gardien baissier sur perpétuels, levier 1) : REJETÉ, 0 % des réglages ; coûts réglés mais perte max -53 % au lieu de -34 %. Le gardien reste en euros pendant les baisses.
 - **13/12/2026 (8)** — Décision du propriétaire : **l'or en détention longue pour le GARDIEN** (variante C 50/50 rééquilibré ou D parking, à choisir). Passation : `docs/thunder/PASSATION_GARDIEN_OR_2026-12-13.md` (branche orion-thunder). À traiter dans la conversation GARDIEN. Aucun changement du bot réel.
 - **13/12/2026 (7)** — THUNDER : relevé eToro du propriétaire analysé (or manuel levier 20 : achats +377 $, ventes -496 $, PF 0,94) ; script « AFYH GOLD » retrouvé sur le Drive et rejoué (EXP19) : non rentable. Confirme le laboratoire.
