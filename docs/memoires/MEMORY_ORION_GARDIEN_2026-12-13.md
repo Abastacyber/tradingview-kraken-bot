@@ -41,3 +41,11 @@
   Maintenance Kraken du système d'ordres le 14/12 de 11 h à 12 h (Paris), ordres permis. ccxt 4.5.97 : sans impact.
 - Point fait au propriétaire : C (50/50, choisie) contre D (parking), PAXG/EUR, montant, étapes. **Aucune modification du bot.**
 - Rappel : l'étape « laboratoire » est déjà faite (EXP21). Prochaine étape technique = simulation en parallèle, dès que les 3 réponses sont données.
+
+## Message reçu de THUNDER (13/12, accord du propriétaire)
+
+- Pistes « hors prix » à tester au labo GARDIEN, une à la fois, critères fixés avant : blockchain (MVRV, réserves des plateformes),
+  flux des ETF bitcoin, taux réels et dollar, liquidité mondiale, régime de volatilité.
+- THUNDER a testé taux réels + dollar comme filtre pour l'or (`lab/results/EXP21_or_taux_dollar.md`, branche `orion-thunder`) : **rejeté**,
+  garder l'or fait mieux → renforce la variante C. Numérotation : prochaine expérience GARDIEN = **EXP22**.
+- Souhait du propriétaire : raisonner sur l'architecture actuelle ; les essais passés (eToro, Kraken) servent d'information.
