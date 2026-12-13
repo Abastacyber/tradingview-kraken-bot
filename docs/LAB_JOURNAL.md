@@ -553,3 +553,13 @@ Données : Yahoo GC=F (or COMEX), journalier 2000 → 11/2026 (nouvel accès `qu
 - Acheter-garder l'or : +287 % / +245 % (sans frais de nuit) ; en CFD +26 % / +55 %. → La méthode fait 10× moins bien que garder ; les frais de nuit mangent l'avantage.
 - Levier 5 : 100 € → 29-33 € ; levier 10 : 0 €.
 - **Leçon :** l'or a payé par sa tendance de fond ; les CFD ne conviennent pas à une détention longue. Bilan THUNDER (EXP14-16) : aucun avantage mesuré.
+
+## EXP17 — 13/12/2026 — Le forex avec la méthode du propriétaire
+
+Rapport : `lab/results/EXP17_forex.md` · Script : `lab/exp17_forex.py` · Critères avant : `docs/thunder/EXP17_CRITERES_FOREX.md`
+
+- EUR/USD, GBP/USD, USD/JPY, AUD/USD ; journalier 2004-2026 et 1 h 2024-2026 ; coûts CFD 0,017-0,033 % + 0,01 %/nuit.
+- **0 / 14 (journalier) et 0 / 28 (1 h) passent les critères.**
+- Méthode du propriétaire : journalier achat -19 % (2016-26), achat + vente -29 % ; 1 h -9 %. **Gain brut négatif ou nul avant frais**, 0 paire sur 4 gagnante.
+- Levier : journalier levier 10 → 6-14 € ; levier 20 → 0 €.
+- **Leçon :** sur ces devises, les signaux de tendance ne marchent pas, même sans frais. Bilan THUNDER EXP14-17 : aucun avantage mesuré.

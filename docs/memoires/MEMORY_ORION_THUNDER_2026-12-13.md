@@ -44,6 +44,12 @@ Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
   (frais CFD inclus), +24 % sans frais de nuit, contre +245 % en acheter-garder. Levier 5 → 29 € ; levier 10 → 0 €.
 - **Bilan THUNDER (EXP14-16) : aucun avantage mesuré**, ni en day trading, ni en 1-2 h, ni en journalier sur l'or, avec ou sans levier.
 
+## Suite (13/12) — EXP17 : forex, méthode du propriétaire
+
+- **EXP17** (`lab/results/EXP17_forex.md`) : 4 paires, journalier 2004-2026 + 1 h 2024-2026. **0 stratégie validée.**
+  Méthode du propriétaire : -19 % (journalier achat, 2016-26), -29 % (achat + vente), -9 % (1 h) ; gain brut négatif ou nul **avant** frais.
+- **Bilan THUNDER EXP14-17** (cryptos, or, forex ; 5 min → journalier ; avec/sans levier) : **aucun avantage mesuré. 0 € engagé.**
+
 ## Prochaine action
 
 1. Validation du plan par le propriétaire (+ réponses aux questions ci-dessous).
@@ -55,4 +61,4 @@ Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
 - GO sur le plan et les critères de la phase 1 bis.
 - Accepte-t-il de garder une position la nuit / quelques jours (frais de nuit) ?
 - Sur eToro web : la ligne « API Key Management » apparaît-elle (Réglages → Trading) ? Ne PAS créer de clé.
-- Choix de la suite après EXP16 : forex (données Yahoo désormais accessibles), simulation sans argent de la méthode sur compte démo, pause de THUNDER, ou idée « or en détention longue » à étudier côté GARDIEN.
+- Choix de la suite après EXP17 : simulation sans argent (compte démo) pour vivre la méthode en direct, pause de THUNDER, ou idée « or en détention longue » côté GARDIEN.

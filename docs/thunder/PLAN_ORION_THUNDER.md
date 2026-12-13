@@ -42,7 +42,7 @@ Branche GitHub : `orion-thunder` (jamais déployée sur Render, ne touche jamais
 
 ## Bilan au 13/12/2026
 
-EXP14 (day trading BTC/ETH), EXP15 (méthode du propriétaire 1-2 h, 10 cryptos + or, levier), EXP16 (or journalier) : **aucun avantage mesuré**. Aucun argent engagé.
+EXP14 (day trading BTC/ETH), EXP15 (méthode du propriétaire 1-2 h, 10 cryptos + or, levier), EXP16 (or journalier), EXP17 (forex journalier et 1 h) : **aucun avantage mesuré**. Aucun argent engagé.
 
 ## Questions ouvertes pour le propriétaire
 
