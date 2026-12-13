@@ -66,6 +66,13 @@ Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
 - Script retrouvé sur le Drive : « Dernier script gold » (AFYH GOLD : MACD, Connors RSI, Bollinger, Heikin Ashi, 2 sur 4, stop 1,5 ATR, 130 $ × 20).
   **EXP19** : rejoué sur l'or 2020-2026 → -72 % à -100 %, 0 réglage voisin positif.
 
+## Suite (13/12) — décision : l'or en détention longue pour le GARDIEN
+
+- Le propriétaire choisit de passer à **l'or en détention longue pour le GARDIEN**. Mise en œuvre = bot réel → **conversation GARDIEN**.
+- Passation écrite : `docs/thunder/PASSATION_GARDIEN_OR_2026-12-13.md` (résultats EXP18, PAXG/EUR chez Kraken vérifié : online, minimum ≈ 4,1 €,
+  MiCA incertain ; décisions C ou D, support, montant ; étapes labo → simulation parallèle → réel avec GO). Message envoyé à la session GARDIEN.
+- THUNDER : bilan EXP14-17, 19 = aucun avantage mesuré ; THUNDER en pause de fait.
+
 ## Prochaine action
 
 1. Validation du plan par le propriétaire (+ réponses aux questions ci-dessous).
