@@ -87,6 +87,14 @@ Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
 Bilan : EXP14 à EXP20 + relevé eToro → aucune stratégie rapide rentable net de frais ; vente à découvert rejetée ; levier rejeté.
 Pour relancer THUNDER un jour : nouvelle idée précise, critères fixés avant, même méthode (laboratoire, 0 €).
 
+## Suite (13/12, après la pause) — nouvelle conversation GARDIEN + EXP21
+
+- Nouvelle conversation créée à la demande du propriétaire : « ORION GARDIEN — or en détention longue » (session GARDIEN, branche
+  feature/orion-protocol-v1) ; elle a lu la passation et fait le point sur l'or (variante C). Pas de fusion des branches (redémarrerait le bot réel).
+- Le propriétaire demande de se concentrer sur le projet actuel et sa nouvelle architecture (le passé eToro/Kraken = information seulement).
+- Pistes « hors prix » listées (blockchain/MVRV, flux ETF, taux réels et dollar, liquidité mondiale, régime de volatilité) et transmises à la conversation GARDIEN.
+- **EXP21** (`lab/results/EXP21_or_taux_dollar.md`) : taux réels (TIP) et dollar (DXY) comme filtre pour l'or → **REJETÉ** ; garder l'or fait mieux.
+
 ## Prochaine action
 
 1. Validation du plan par le propriétaire (+ réponses aux questions ci-dessous).

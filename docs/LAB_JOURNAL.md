@@ -598,3 +598,11 @@ Rapport : `lab/results/EXP20_gardien_baissier_perp.md` · Script : `lab/exp20_ga
 - BTC contrôle : +63 % (contre +9 % avec la marge classique) mais perte max -53 % au lieu de -34 % pour le gardien seul (+66 %).
   Gagne en 2022/2025/2026, perd en 2021/2023 (rebonds).
 - **Leçon :** les frais n'étaient pas le seul obstacle ; les rebonds des marchés baissiers aggravent la perte max. Le gardien reste en euros pendant les baisses.
+
+## EXP21 — 13/12/2026 — Taux réels (TIP) et dollar (DXY) comme filtre pour l'or
+
+Rapport : `lab/results/EXP21_or_taux_dollar.md` · Script : `lab/exp21_or_taux_dollar.py` · Critère avant : `docs/thunder/EXP21_CRITERES_OR_TAUX_DOLLAR.md`
+
+- Or gardé (euros, sans frais de nuit) : +9,2 %/an (2004-15), +11,7 %/an (2016-26).
+- 4 filtres × 4 durées (1, 3, 6, 12 mois), décision hebdomadaire, 0,40 % par conversion : **tous REJETÉS** (au mieux 1 réglage sur 4).
+- **Leçon :** pour l'or, garder bat le filtrage par les taux réels et le dollar ; la relation taux réels / or s'est affaiblie depuis 2022.
