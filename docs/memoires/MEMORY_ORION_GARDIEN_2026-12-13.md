@@ -32,3 +32,12 @@
 ## Prochaine action
 
 - Étape 2 : **simulation en parallèle** dans le bot (portefeuille fictif 50/50, page de comparaison, aucun ordre réel), après le choix du rééquilibrage.
+
+## Suite (13/12, conversation GARDIEN)
+
+- Conversation GARDIEN ouverte à la demande du propriétaire ; THUNDER en pause. Passation, EXP18 et mémoire THUNDER relues.
+- **Veille du 13/12 récupérée** : `docs/veille/VEILLE_2026-12-13.md`. Pas de signal ; BTC/EUR 44 186 € (clôture 12/12),
+  EMA20 48 757 / EMA50 56 116 / EMA200 62 924 € → achat seulement au-dessus de ≈ 63 000 € (+42 %).
+  Maintenance Kraken du système d'ordres le 14/12 de 11 h à 12 h (Paris), ordres permis. ccxt 4.5.97 : sans impact.
+- Point fait au propriétaire : C (50/50, choisie) contre D (parking), PAXG/EUR, montant, étapes. **Aucune modification du bot.**
+- Rappel : l'étape « laboratoire » est déjà faite (EXP21). Prochaine étape technique = simulation en parallèle, dès que les 3 réponses sont données.

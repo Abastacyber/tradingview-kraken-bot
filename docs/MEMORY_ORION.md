@@ -120,6 +120,7 @@ Deux circuits distincts :
 
 ## 4. Prochaine action (au 30/11/2026)
 
+0. **Or (13/12) :** le propriétaire a choisi la variante C (50/50 gardien + or PAXG). En attente de lui : (a) rééquilibrage « si l'écart dépasse 10 points » (recommandé) ou chaque 1er janvier ; (b) vérifier dans l'appli Kraken que PAXG s'achète en euros (MiCA) ; (c) montant (≥ 50-100 € pour que le rééquilibrage soit possible). Ensuite : simulation en parallèle dans le bot (aucun ordre réel), puis réel seulement avec son GO.
 1. **Rien à faire au quotidien : laisser tourner.** Le gardien réel (20 €) est en euros et attend la tendance
    (BTC ≈ 54 800 € le 29/11 ; conditions d'achat ≈ +20 % plus haut). Le téléphone (ntfy) prévient de tout événement.
 2. **Comparer pendant quelques mois** le gardien (EMA20/50) et la variante rapide simulée (EMA10/30) sur `/gardien/comparaison`,
@@ -154,6 +155,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **13/12/2026 (3)** — Conversation GARDIEN ouverte depuis THUNDER. Veille du 13/12 récupérée (`docs/veille/VEILLE_2026-12-13.md`) : pas de signal, BTC/EUR 44 186 € (12/12), achat seulement au-dessus de ≈ 63 000 € ; maintenance Kraken du système d'ordres le 14/12 10-11 h UTC (ordres permis) ; ccxt 4.5.97 sans impact (4.5.93 conservée). Point fait au propriétaire sur l'or (C ou D, PAXG, montant, étapes). Aucune modification du bot. En attente : choix du rééquilibrage, vérification PAXG dans l'appli Kraken, montant.
 - **13/12/2026 (2)** — **ORION THUNDER mis en pause par le propriétaire** (aucune stratégie rapide rentable net de frais : EXP14-EXP20 de la branche `orion-thunder`, relevé eToro). Retour au GARDIEN ; priorité : l'or en détention longue (EXP21). EXP du GARDIEN renuméroté EXP21 (EXP20 = gardien baissier sur perpétuels, côté THUNDER, rejeté).
 - **13/12/2026** — Passation THUNDER → GARDIEN : l'or en détention longue. **Le propriétaire choisit la variante C (50/50 gardien + or).** EXP21 en conditions réelles : protection ✅ ; recommandation : rééquilibrage si écart > 10 points. Prochaine étape proposée : simulation en parallèle dans le bot (aucun ordre réel).
 - **11/12/2026 (2)** — Nom et GO du propriétaire : sous-projet **ORION THUNDER** (bot rapide, frais bas) lancé dans une conversation séparée, branche `orion-thunder` (jamais déployée). Nouvelle règle : mémoire datée par sous-projet à chaque fin de conversation (`docs/memoires/`).
