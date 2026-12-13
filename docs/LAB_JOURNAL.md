@@ -576,3 +576,15 @@ Rapport : `lab/results/EXP18_or_gardien.md` · Script : `lab/exp18_or_gardien.py
 - **Test de résistance** (mouvements de l'or depuis son sommet de 2011 plaqués sur 2020-26) : D moins bon que A sur 100 % des réglages.
 - **Leçon :** l'or est un bon complément peu corrélé, mais le « parking » ajoute un risque là où le gardien était en sécurité.
   Candidat (D ou C), pas encore adopté. PAXG : statut MiCA à vérifier chez Kraken.
+
+## EXP19 — 13/12/2026 — Relevé eToro du propriétaire + script « AFYH GOLD » rejoué
+
+Analyse : `docs/thunder/ANALYSE_ETORO_ET_AFYH_GOLD_2026-12-13.md` · Rapport : `lab/results/EXP19_afyh_gold.md` · Script : `lab/exp19_afyh_gold.py`
+
+- **Relevé réel (eToro, 11/2022-11/2025)** : 946 positions, résultat -497 $ + -83 $ de frais de nuit. Or en manuel : 429 trades à levier 20,
+  61 % de gagnants mais perte moyenne 1,7× le gain moyen (PF 0,94), -119 $ ; **achats +377 $, ventes à découvert -496 $** ;
+  mouvement moyen avant frais ≈ 0.
+- **Script AFYH GOLD** (Drive « Dernier script gold » : MACD croisement, Connors RSI ×50, cassure Bollinger, Heikin Ashi, 2 sur 4, stop 1,5 ATR)
+  rejoué sur PAXG 2020-2026 : -72 % à -100 % ; 0 % des 27 réglages voisins positifs ; levier 20 → 0 €.
+- **Leçon :** le relevé réel confirme le laboratoire — pas d'avantage dans les signaux ; le côté achat a profité de la hausse de l'or,
+  la vente à découvert et le levier 20 ont fait les pertes.

@@ -58,6 +58,14 @@ Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
   bat le gardien seul sur 88 % des réglages (critère ✅) ; variante **C** (50/50 rééquilibré chaque année) divise la perte max par 2 mais 56 % (critère ❌ de peu).
   Test de résistance (or en baisse comme après 2011) : D moins bon sur 100 % des réglages. PAXG chez Kraken : statut MiCA à vérifier.
 
+## Suite (13/12) — relevé eToro du propriétaire + script AFYH GOLD (EXP19)
+
+- Le propriétaire a fourni son relevé eToro (5 copies identiques, gardées hors du dépôt). Analyse agrégée :
+  `docs/thunder/ANALYSE_ETORO_ET_AFYH_GOLD_2026-12-13.md`. 429 trades or à levier 20 : 61 % gagnants, PF 0,94, -119 $ (+ -75 $ de nuit) ;
+  **achats +377 $, ventes -496 $**. Compte : -497 $ de résultat + -83 $ de frais de nuit.
+- Script retrouvé sur le Drive : « Dernier script gold » (AFYH GOLD : MACD, Connors RSI, Bollinger, Heikin Ashi, 2 sur 4, stop 1,5 ATR, 130 $ × 20).
+  **EXP19** : rejoué sur l'or 2020-2026 → -72 % à -100 %, 0 réglage voisin positif.
+
 ## Prochaine action
 
 1. Validation du plan par le propriétaire (+ réponses aux questions ci-dessous).
