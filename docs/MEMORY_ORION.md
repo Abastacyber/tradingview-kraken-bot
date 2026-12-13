@@ -1,6 +1,6 @@
 # ORION — MÉMOIRE VIVANTE
 
-**Dernière mise à jour : 12/12/2026**
+**Dernière mise à jour : 13/12/2026**
 **Statut : GARDIEN RÉEL actif depuis le 25/11/2026 (enveloppe 20 €) — en euros, en attente du signal d'achat**
 
 Ce fichier est LA mémoire du projet. Il est mis à jour (avec la date) à chaque séance de travail.
@@ -151,6 +151,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **13/12/2026** — THUNDER : plan de la phase 1 bis (bougies 1-2 h, 10 cryptos + 4 devises + or, changement de courtier possible) et critères écrits avant les tests (`docs/thunder/PHASE1B_PLAN_ET_CRITERES.md`). Tri des courtiers : IG en tête pour forex/or ; IBKR inadapté à 100 € ; XTB sans API. En attente de validation.
 - **12/12/2026 (2)** — THUNDER phase 1 (EXP14) : 1 080 variantes intraday BTC/ETH sur perpétuels Kraken, **aucune rentable net de frais** → pas de phase 2, 0 €. Or listé chez Kraken (PF_XAUUSD) mais ratio mouvement/coût 2,5-3× plus faible. En attente : choix de piste (horizons plus longs / or chez un courtier / arrêt).
 - **12/12/2026** — THUNDER : propriétaire OK pour Kraken Derivatives EU, capital ≈ 100 €. Accès `futures.kraken.com` ouvert. Critères de la phase 1 écrits avant les tests (`docs/thunder/PHASE1_CRITERES.md`).
 - **11/12/2026 (3)** — THUNDER phase 0 faite (`docs/thunder/PHASE0_PLATEFORMES_2026-12-11.md`) : Kraken Derivatives EU recommandé (0,02 %/0,05 %, 16-20× moins cher que le spot), règle AMF du 19/11 (perpétuels = CFD, levier ≤ 10), funding ≈ 0,006 %/8 h. En attente : capital THUNDER, accord plateforme.
