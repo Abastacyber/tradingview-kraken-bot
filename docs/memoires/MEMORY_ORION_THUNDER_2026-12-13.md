@@ -95,6 +95,12 @@ Pour relancer THUNDER un jour : nouvelle idée précise, critères fixés avant,
 - Pistes « hors prix » listées (blockchain/MVRV, flux ETF, taux réels et dollar, liquidité mondiale, régime de volatilité) et transmises à la conversation GARDIEN.
 - **EXP21** (`lab/results/EXP21_or_taux_dollar.md`) : taux réels (TIP) et dollar (DXY) comme filtre pour l'or → **REJETÉ** ; garder l'or fait mieux.
 
+## Suite (13/12) — EXP22 : données de la blockchain pour le GARDIEN
+
+- Accès `community-api.coinmetrics.io` ajouté (accepté). **EXP22** (`lab/results/EXP22_blockchain_gardien.md`) : MVRV, Hash Ribbons, réserves des
+  plateformes comme filtres du gardien → **tous REJETÉS**. MVRV au 12/12/2026 = 0,93 (zone de capitulation historique, information de contexte).
+- Précision du propriétaire : le but n'est pas d'anticiper mais de **réagir vite** sur confirmation, avec stop-loss / take-profit pour sécuriser.
+
 ## Prochaine action
 
 1. Validation du plan par le propriétaire (+ réponses aux questions ci-dessous).

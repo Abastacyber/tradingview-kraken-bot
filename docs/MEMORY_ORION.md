@@ -151,6 +151,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **13/12/2026 (12)** — EXP22 : données de la blockchain (MVRV, Hash Ribbons, réserves des plateformes) comme filtres du gardien → rejetées. MVRV BTC au 12/12 = 0,93 (< 1).
 - **13/12/2026 (11)** — Nouvelle conversation « ORION GARDIEN — or en détention longue » créée. EXP21 : taux réels et dollar comme filtre pour l'or → rejeté (garder l'or fait mieux).
 - **13/12/2026 (10)** — **ORION THUNDER mis en PAUSE** par le propriétaire (aucune stratégie rapide rentable, EXP14-20). Retour au GARDIEN : reprendre la passation de l'or (`docs/thunder/PASSATION_GARDIEN_OR_2026-12-13.md`, branche orion-thunder).
 - **13/12/2026 (9)** — EXP20 (gardien baissier sur perpétuels, levier 1) : REJETÉ, 0 % des réglages ; coûts réglés mais perte max -53 % au lieu de -34 %. Le gardien reste en euros pendant les baisses.

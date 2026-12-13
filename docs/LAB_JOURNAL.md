@@ -606,3 +606,14 @@ Rapport : `lab/results/EXP21_or_taux_dollar.md` · Script : `lab/exp21_or_taux_d
 - Or gardé (euros, sans frais de nuit) : +9,2 %/an (2004-15), +11,7 %/an (2016-26).
 - 4 filtres × 4 durées (1, 3, 6, 12 mois), décision hebdomadaire, 0,40 % par conversion : **tous REJETÉS** (au mieux 1 réglage sur 4).
 - **Leçon :** pour l'or, garder bat le filtrage par les taux réels et le dollar ; la relation taux réels / or s'est affaiblie depuis 2022.
+
+## EXP22 — 13/12/2026 — Données de la blockchain (MVRV, Hash Ribbons, réserves des plateformes) pour le GARDIEN
+
+Rapport : `lab/results/EXP22_blockchain_gardien.md` · Script : `lab/exp22_blockchain_gardien.py` · Critère avant : `docs/thunder/EXP22_CRITERES_BLOCKCHAIN_GARDIEN.md`
+Source : Coin Metrics (API communautaire gratuite, accès `community-api.coinmetrics.io` ajouté le 13/12, accepté par le propriétaire).
+
+- 4 filtres (veto MVRV > q90, achat si MVRV < 1, Hash Ribbons, bitcoins qui quittent les plateformes) : **tous REJETÉS**
+  (0 à 19 % des réglages sur BTC/EUR 2020-2026 ; 0 à 44 % sur BTC/USD 2013-2026).
+- Achat en capitulation (MVRV < 1) : plus de rendement sur 2020-2026 en longue période, mais perte max plus profonde (anticipation).
+- MVRV au 12/12/2026 : 0,93 (zone de capitulation historique) — information de contexte, pas un signal du gardien.
+- **Leçon :** le gardien confirme déjà la tendance ; les données de la blockchain n'apportent pas de meilleur moment de réaction.
