@@ -531,3 +531,14 @@ Critères fixés AVANT les tests : `docs/thunder/PHASE1_CRITERES.md` (validés p
   L'or est listé chez Kraken (PF_XAUUSD) mais 2,5-3× moins favorable que les cryptos vis-à-vis des frais.
 - **Leçon :** même avec des frais 16-20× plus bas, le day trading court ne laisse aucun avantage net. Plus l'horizon est long,
   moins les frais pèsent. → Pas de phase 2, 0 € engagé.
+
+## EXP15 — 13/12/2026 — Méthode du propriétaire (HA + MA + MACD + Bollinger) et levier, 10 cryptos + or
+
+Rapport : `lab/results/EXP15_levier_proprio.md` · Script : `lab/exp15_levier_proprio.py` · Critères avant : `docs/thunder/EXP15_CRITERES_LEVIER.md`
+
+- **0 stratégie passe l'étape 1** (avantage à levier 1) sur 112 sélections (7 familles, 1 h / 2 h, soir / signal, achat / achat + vente, cryptos en portefeuille, or seul).
+- Méthode du propriétaire, cryptos : -70 % (1 h) à -2 % (2 h) en contrôle ; gain brut 0,04-0,16 %/trade contre 0,17 % de coût.
+- Or (coûts CFD eToro ≈ 0,03 %) : seul marché où le gain brut dépasse le coût ; méthode +43 à +54 % en 2024-2026 mais l'or a fait +78 % (acheter-garder),
+  et la même méthode perdait en 2020-2023 (-7 à -21 %). Pas d'avantage prouvé.
+- Levier sur 100 € : cryptos 2 h levier 5 → 7/10 ruinées ; or levier 10 → 625 € en 2024-2026 mais 19 € en 2020-2023 (pertes max 63-89 %).
+- **Leçon :** le levier amplifie la tendance du marché et les frais, il ne crée pas d'avantage. Pas d'argent réel.

@@ -27,6 +27,16 @@ Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
   → **Seul Kraken perpétuels permet de trader à levier 1 avec 100 €.** Forex / or à levier 1 = ≈ 1 000 € chez eToro.
 - Proposition : EXP15 en deux volets (Kraken 10 cryptos = jouable avec 100 € ; forex + or aux coûts eToro = « est-ce que ça vaudrait le coup plus tard »).
 
+## Suite (13/12) — EXP15 : méthode du propriétaire avec levier
+
+- Le propriétaire veut commencer avec 100 € **même avec levier**, avec ses indicateurs (MACD, MA, Bollinger, Heikin Ashi).
+  Décision notée ; le levier est d'abord mesuré (0 €). Critères fixés avant : `docs/thunder/EXP15_CRITERES_LEVIER.md`.
+- **EXP15** (`lab/results/EXP15_levier_proprio.md`) : **aucune stratégie ne passe l'étape 1** (cryptos ni or).
+  Méthode du propriétaire : cryptos -70 % (1 h) à -2 % (2 h) ; or +43/+54 % en 2024-26 mais or +78 % en acheter-garder et pertes en 2020-23.
+  Levier : cryptos ruinées à 5-10 ; or levier 10 = 625 € (2024-26) ou 19 € (2020-23).
+- Forex non testé : Dukascopy bloqué (limitation d'accès) → autre source à trouver.
+- Conformément à la règle : **pas d'argent réel**.
+
 ## Prochaine action
 
 1. Validation du plan par le propriétaire (+ réponses aux questions ci-dessous).
@@ -38,4 +48,4 @@ Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
 - GO sur le plan et les critères de la phase 1 bis.
 - Accepte-t-il de garder une position la nuit / quelques jours (frais de nuit) ?
 - Sur eToro web : la ligne « API Key Management » apparaît-elle (Réglages → Trading) ? Ne PAS créer de clé.
-- GO pour EXP15 en deux volets (Kraken cryptos + forex/or aux coûts eToro) ?
+- Choix de la suite après EXP15 (voir réponse du 13/12) : or en suivi de tendance plus long (4 h / journalier), forex quand les données seront là, simulation sans argent de la méthode, ou pause de THUNDER.

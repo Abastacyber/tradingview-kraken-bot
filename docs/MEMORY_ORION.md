@@ -151,6 +151,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **13/12/2026 (3)** — THUNDER EXP15 : méthode du propriétaire (HA + MA + MACD + Bollinger) avec levier, 10 cryptos + or : aucune stratégie avec avantage prouvé ; levier 5-10 = ruine fréquente. Pas d'argent réel. En attente du choix de la suite.
 - **13/12/2026 (2)** — THUNDER : analyse des frais avec 100 € (`docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`). eToro a maintenant une API publique (bot automatique possible), mais minimum ≈ 1 000 $ sur or/forex → levier ≈ 10 avec 100 € (refusé). Seul Kraken perpétuels convient à 100 € à levier 1.
 - **13/12/2026** — THUNDER : plan de la phase 1 bis (bougies 1-2 h, 10 cryptos + 4 devises + or, changement de courtier possible) et critères écrits avant les tests (`docs/thunder/PHASE1B_PLAN_ET_CRITERES.md`). Tri des courtiers : IG en tête pour forex/or ; IBKR inadapté à 100 € ; XTB sans API. En attente de validation.
 - **12/12/2026 (2)** — THUNDER phase 1 (EXP14) : 1 080 variantes intraday BTC/ETH sur perpétuels Kraken, **aucune rentable net de frais** → pas de phase 2, 0 €. Or listé chez Kraken (PF_XAUUSD) mais ratio mouvement/coût 2,5-3× plus faible. En attente : choix de piste (horizons plus longs / or chez un courtier / arrêt).
