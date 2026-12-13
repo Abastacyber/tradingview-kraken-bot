@@ -151,6 +151,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **13/12/2026 (6)** — EXP18 (depuis la conversation THUNDER, labo seulement) : or en détention longue pour le GARDIEN. « Parking en or » quand le gardien est en euros = candidat (88 % des réglages, mais échoue au test de résistance « or en baisse ») ; 50/50 rééquilibré = perte max ÷ 2. À reprendre dans la conversation GARDIEN ; PAXG/MiCA à vérifier. Aucun changement du bot réel.
 - **13/12/2026 (5)** — THUNDER EXP17 : forex (4 paires) avec la méthode du propriétaire, 0 stratégie validée (gain brut négatif avant frais). Bilan EXP14-17 : aucun avantage mesuré.
 - **13/12/2026 (4)** — THUNDER EXP16 : or journalier avec la méthode du propriétaire, 0 stratégie validée (-2 % sur 2016-2026 en CFD, contre +245 % en acheter-garder). Bilan THUNDER EXP14-16 : aucun avantage mesuré.
 - **13/12/2026 (3)** — THUNDER EXP15 : méthode du propriétaire (HA + MA + MACD + Bollinger) avec levier, 10 cryptos + or : aucune stratégie avec avantage prouvé ; levier 5-10 = ruine fréquente. Pas d'argent réel. En attente du choix de la suite.

@@ -50,6 +50,14 @@ Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
   Méthode du propriétaire : -19 % (journalier achat, 2016-26), -29 % (achat + vente), -9 % (1 h) ; gain brut négatif ou nul **avant** frais.
 - **Bilan THUNDER EXP14-17** (cryptos, or, forex ; 5 min → journalier ; avec/sans levier) : **aucun avantage mesuré. 0 € engagé.**
 
+## Suite (13/12) — EXP18 : l'or en détention longue pour le GARDIEN (étude seulement)
+
+- Demande du propriétaire : étudier l'or en détention longue pour le GARDIEN. Fait **dans le laboratoire, branche orion-thunder** ;
+  aucun changement du bot réel ; à reprendre dans la conversation GARDIEN.
+- **EXP18** (`lab/results/EXP18_or_gardien.md`) : variante **D « parking en or »** (les euros du gardien placés en or quand il est vendeur)
+  bat le gardien seul sur 88 % des réglages (critère ✅) ; variante **C** (50/50 rééquilibré chaque année) divise la perte max par 2 mais 56 % (critère ❌ de peu).
+  Test de résistance (or en baisse comme après 2011) : D moins bon sur 100 % des réglages. PAXG chez Kraken : statut MiCA à vérifier.
+
 ## Prochaine action
 
 1. Validation du plan par le propriétaire (+ réponses aux questions ci-dessous).
@@ -61,4 +69,5 @@ Rapport : `docs/thunder/ANALYSE_FRAIS_100EUR_2026-12-13.md`.
 - GO sur le plan et les critères de la phase 1 bis.
 - Accepte-t-il de garder une position la nuit / quelques jours (frais de nuit) ?
 - Sur eToro web : la ligne « API Key Management » apparaît-elle (Réglages → Trading) ? Ne PAS créer de clé.
-- Choix de la suite après EXP17 : simulation sans argent (compte démo) pour vivre la méthode en direct, pause de THUNDER, ou idée « or en détention longue » côté GARDIEN.
+- THUNDER : simulation sans argent (compte démo) ou pause.
+- GARDIEN (dans sa conversation) : décider si l'on poursuit l'idée or (D ou C) ; vérifier PAXG chez Kraken (MiCA).

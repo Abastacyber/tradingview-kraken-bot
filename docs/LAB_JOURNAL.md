@@ -563,3 +563,16 @@ Rapport : `lab/results/EXP17_forex.md` · Script : `lab/exp17_forex.py` · Crit�
 - Méthode du propriétaire : journalier achat -19 % (2016-26), achat + vente -29 % ; 1 h -9 %. **Gain brut négatif ou nul avant frais**, 0 paire sur 4 gagnante.
 - Levier : journalier levier 10 → 6-14 € ; levier 20 → 0 €.
 - **Leçon :** sur ces devises, les signaux de tendance ne marchent pas, même sans frais. Bilan THUNDER EXP14-17 : aucun avantage mesuré.
+
+## EXP18 — 13/12/2026 — L'or en détention longue pour le GARDIEN (laboratoire uniquement)
+
+Rapport : `lab/results/EXP18_or_gardien.md` · Script : `lab/exp18_or_gardien.py` · Critère avant : `docs/thunder/EXP18_CRITERES_OR_GARDIEN.md`
+(étude lancée depuis la conversation THUNDER, à reprendre dans la conversation GARDIEN ; aucun changement du bot réel)
+
+- Or en euros 2004-2026 : ×10 (+10,6 %/an), perte max -37 %, 6,5 ans sous l'eau (2012-2019), corrélation BTC 0,08.
+- Gardien BTC seul (A) vs 50/50 or gardé (B) / 50/50 rééquilibré (C) / **gardien + parking en or quand il est en euros (D)** :
+  **D bat A sur 88 % des réglages** (critère 60 % ✅ ; 2024-26 : +33 %/an, perte max -30 % contre +25 %/an, -34 %) ;
+  C : 56 % (échec de peu) mais perte max divisée par 2 (-16 %) ; B : 0 %. Règle du gardien sur l'or (E) : 0 % des réglages battent l'acheter-garder.
+- **Test de résistance** (mouvements de l'or depuis son sommet de 2011 plaqués sur 2020-26) : D moins bon que A sur 100 % des réglages.
+- **Leçon :** l'or est un bon complément peu corrélé, mais le « parking » ajoute un risque là où le gardien était en sécurité.
+  Candidat (D ou C), pas encore adopté. PAXG : statut MiCA à vérifier chez Kraken.
