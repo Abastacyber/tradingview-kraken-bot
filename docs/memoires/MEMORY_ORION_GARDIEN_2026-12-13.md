@@ -1,7 +1,7 @@
 # MEMORY — ORION GARDIEN — 13/12/2026
 
 > Mémoire de fin de conversation (sous-projet ORION GARDIEN). Aucun secret.
-> Mémoire vivante : `docs/MEMORY_ORION.md` · laboratoire : `docs/LAB_JOURNAL.md` (EXP20).
+> Mémoire vivante : `docs/MEMORY_ORION.md` · laboratoire : `docs/LAB_JOURNAL.md` (EXP21).
 
 ## État au 13/12/2026
 
@@ -12,9 +12,13 @@
 
 - **Variante C : 50 % gardien BTC + 50 % or (PAXG chez Kraken), rééquilibrée.** (Passation depuis THUNDER, EXP18.)
 
+## Contexte
+
+- **ORION THUNDER mis en pause** le 13/12 par le propriétaire : aucune stratégie rapide rentable une fois les frais payés (branche `orion-thunder`).
+
 ## Fait aujourd'hui
 
-- **EXP20** (conditions réelles, 16 réglages) : perte max divisée par 2 (-17 à -24 % au lieu de -34 à -39 %) ; depuis 2024 rendement +22 %/an
+- **EXP21** (conditions réelles, 16 réglages) : perte max divisée par 2 (-17 à -24 % au lieu de -34 à -39 %) ; depuis 2024 rendement +22 %/an
   (gardien seul +19 %) ; en 2020-2023 rendement plus faible (+37 % au lieu de +64 %/an : prix de la protection).
 - Meilleur réglage : **rééquilibrer seulement si l'écart dépasse 10 points** (vérifié chaque mois, ≈ 1 fois par an) : 3 critères remplis.
 - PAXG/EUR Kraken suit bien l'or (≈ -0,55 %/an d'écart).

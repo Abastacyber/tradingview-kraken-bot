@@ -1,4 +1,4 @@
-# EXPÉRIENCE 20 — Gardien + or 50/50, conditions réelles (2026-12-13)
+# EXPÉRIENCE 21 — Gardien + or 50/50, conditions réelles (2026-12-13)
 
 16 réglages du gardien ; or = PAXG (achat 0,40 %, pas de frais de garde), historique or COMEX en euros ;
 rééquilibrage = 2 ordres à 0,40 % sur la somme déplacée.

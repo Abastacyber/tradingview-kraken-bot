@@ -509,9 +509,9 @@ Même constat sur ETH et sur 2020-2023 : 0 % des réglages font mieux que le gar
 
 ---
 
-## EXP20 — 13/12/2026 — Gardien + or 50/50 en conditions réelles (variante C choisie par le propriétaire)
+## EXP21 — 13/12/2026 — Gardien + or 50/50 en conditions réelles (variante C choisie par le propriétaire)
 
-Rapport : `lab/results/EXP20_gardien_or_5050.md` · Script : `lab/exp20_gardien_or_5050.py` · Origine : EXP18 (branche `orion-thunder`).
+Rapport : `lab/results/EXP21_gardien_or_5050.md` · Script : `lab/exp21_gardien_or_5050.py` · Origine : EXP18 (branche `orion-thunder`).
 
 **Test :** gardien BTC exact du bot réel (16 réglages) + or = PAXG Kraken (achat 0,40 %, pas de frais de garde ; historique or COMEX en euros) ;
 rééquilibrage = 2 ordres à 0,40 % sur la somme déplacée. **Critères fixés avant :** (1) perte max réduite d'1/3 sur ≥ 75 % des réglages,

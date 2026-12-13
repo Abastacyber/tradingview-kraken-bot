@@ -1,5 +1,5 @@
 """
-EXPÉRIENCE 20 — GARDIEN + OR 50/50, rééquilibré chaque année (variante C choisie par le propriétaire le 13/12/2026).
+EXPÉRIENCE 21 — GARDIEN + OR 50/50, rééquilibré chaque année (variante C choisie par le propriétaire le 13/12/2026).
 
 Contexte : EXP18 (branche orion-thunder) a montré que « 50 % gardien BTC + 50 % or, rééquilibré chaque année »
 divise la perte max par deux à rendement voisin (critère raté de peu : 56 % des réglages). Le propriétaire a choisi
@@ -147,7 +147,7 @@ def main():
     c1 = all(crit[p][0] >= 0.75 for p in crit); c2 = all(crit[p][1] > 0.5 for p in crit)
     c3 = float(np.median(np.abs(S[:, 1]))) <= float(np.median(np.abs(S[:, 0])))
     res_dir = os.path.join(HERE, "results"); os.makedirs(res_dir, exist_ok=True)
-    out = [f"# EXPÉRIENCE 20 — Gardien + or 50/50, conditions réelles ({date.today().isoformat()})", "",
+    out = [f"# EXPÉRIENCE 21 — Gardien + or 50/50, conditions réelles ({date.today().isoformat()})", "",
            "16 réglages du gardien ; or = PAXG (achat 0,40 %, pas de frais de garde), historique or COMEX en euros ;",
            "rééquilibrage = 2 ordres à 0,40 % sur la somme déplacée.", "",
            md(pd.DataFrame(rows)), "",
@@ -159,7 +159,7 @@ def main():
            f"3. Résistance « or 2012-2014 » pendant le contrôle : perte max médiane 50/50 {np.median(S[:, 1]):.1f} % "
            f"contre gardien seul {np.median(S[:, 0]):.1f} % ; rendement annuel médian du 50/50 {np.median(S[:, 2]):.1f} % → {'✅' if c3 else '❌'}",
            "", "## Fidélité du PAXG Kraken à l'or", "", fid, ""]
-    path = os.path.join(res_dir, "EXP20_gardien_or_5050.md")
+    path = os.path.join(res_dir, "EXP21_gardien_or_5050.md")
     open(path, "w", encoding="utf-8").write("\n".join(out))
     print(path)
 
