@@ -15,6 +15,7 @@ import ccxt
 
 import gardien
 import gardien_sim
+import gardien_or
 import gardien_reconcile
 import gardien_live
 import notify
@@ -781,6 +782,51 @@ def _gardien_rapide_simulate(candles: list) -> List[Dict[str, Any]]:
     return ops
 
 
+# --- 28/12/2026 (EXP21) : panier GARDIEN + OR 50/50 en SIMULATION parallèle (aucun ordre réel) ---
+GARDIEN_OR_ENABLED = env_str("GARDIEN_OR_ENABLED", "true").lower() in ("1", "true", "yes")
+GARDIEN_OR_CAPITAL_EUR = max(0.0, env_float("GARDIEN_OR_CAPITAL_EUR", 100.0))
+GARDIEN_OR_STATE_FILE = os.path.join(GARDIEN_DATA_DIR, "gardien_portefeuille_or.json")
+_gardien_or_lock = threading.Lock()
+
+
+def _gardien_or_panier(gold_price: Optional[float] = None) -> Optional[Dict[str, Any]]:
+    p = gardien_sim.load(GARDIEN_OR_STATE_FILE)
+    if isinstance(p, dict) and p.get("gardien"):
+        return p
+    if gold_price:
+        return gardien_or.new_panier(GARDIEN_OR_CAPITAL_EUR, gold_price, GARDIEN_FEE_PCT)
+    return None
+
+
+def _gardien_or_simulate(signal: Dict[str, Any], candles: list) -> List[Dict[str, Any]]:
+    """Partie gardien : mêmes règles que le portefeuille simulé du gardien. Partie or : PAXG Kraken.
+    Rééquilibrage vérifié une fois par mois (écart > 10 points)."""
+    ops: List[Dict[str, Any]] = []
+    with _gardien_or_lock:
+        gold = gardien_sim.fetch_price("PAXGEUR")
+        p = _gardien_or_panier(gold)
+        g = p["gardien"]
+        ticker = gardien_sim.fetch_ticker("XBTEUR")
+        ops += gardien_sim.process_closed_days(g, candles, gardien.atr(candles), GARDIEN_STOP_ATR_K,
+                                               GARDIEN_STOP_FEE_PCT, GARDIEN_STOP_SLIP_PCT)
+        op = gardien_sim.apply_signal(g, signal, ticker["prix"], GARDIEN_FEE_PCT)
+        if op:
+            ops.append(op)
+        op = gardien_sim.check_intraday(g, ticker, GARDIEN_STOP_FEE_PCT, GARDIEN_STOP_SLIP_PCT)
+        if op:
+            ops.append(op)
+        reb = gardien_or.maybe_rebalance(p, ticker["prix"], gold, GARDIEN_FEE_PCT)
+        gardien_sim.save(GARDIEN_OR_STATE_FILE, p)
+    if reb:
+        ops.append(reb)
+        log.warning("[GARDIEN-OR-SIM] rééquilibrage %s : %.2f EUR (part or avant %.1f %%)",
+                    reb["sens"], reb["montant_deplace_eur"], reb["part_or_avant_pct"])
+        notify.send("🪙 Panier or 50/50 (simulation) : rééquilibrage",
+                    f"{reb['sens']} : {reb['montant_deplace_eur']:.2f} € déplacés (l'or pesait {reb['part_or_avant_pct']:.0f} %). "
+                    "Simulation seulement : aucun ordre réel.", 2, ["coin"])
+    return ops
+
+
 def _gardien_tick() -> Dict[str, Any]:
     """Une vérification de l'horloge : calcule, compare à la précédente, journalise."""
     previous = _gardien_checks[-1] if _gardien_checks else None
@@ -811,6 +857,13 @@ def _gardien_tick() -> Dict[str, Any]:
                     entry["operation_simulee_rapide"] = " + ".join(o["type"] for o in rops)
             except Exception as e:
                 log.warning("[GARDIEN-RAPIDE-SIM] vérification impossible : %s", e)
+        if GARDIEN_OR_ENABLED:  # panier or 50/50 (simulation) : une erreur ici ne touche jamais au reste
+            try:
+                oops = _gardien_or_simulate(data, _gardien_cache["candles"])
+                if oops:
+                    entry["operation_simulee_or"] = " + ".join(o["type"] for o in oops)
+            except Exception as e:
+                log.warning("[GARDIEN-OR-SIM] vérification impossible : %s", e)
     except Exception as e:  # Kraken indisponible : on réessaiera à la prochaine vérification
         entry["erreur"] = str(e)[:200]
         log.warning("[GARDIEN] vérification impossible : %s", e)
@@ -977,12 +1030,38 @@ def gardien_comparaison():
         return out
 
     return jsonify({
-        "a_savoir": ("Deux portefeuilles SIMULÉS (aucun ordre réel). Ils n'ont pas démarré le même jour : comparer surtout "
-                     "les opérations à partir du 01/12/2026. Le portefeuille RÉEL suit uniquement le gardien EMA20/50."),
+        "a_savoir": ("Portefeuilles SIMULÉS (aucun ordre réel), démarrés à des dates différentes (variante rapide : 01/12/2026, "
+                     "panier or 50/50 : 28/12/2026). Le portefeuille RÉEL suit uniquement le gardien EMA20/50."),
         "prix_actuel": round(price, 2) if price else None,
         "gardien_ema20_50": short(g),
         "variante_rapide_ema10_30": dict(short(r), signal=sig_r, active=GARDIEN_RAPIDE_ENABLED),
+        "panier_gardien_or_50_50": _gardien_or_public(price),
     }), 200
+
+
+def _gardien_or_public(btc_price: Optional[float]) -> Dict[str, Any]:
+    try:
+        gold = gardien_sim.fetch_price("PAXGEUR")
+    except Exception:
+        gold = None
+    with _gardien_or_lock:
+        p = _gardien_or_panier()
+    if not p:
+        return {"active": GARDIEN_OR_ENABLED, "etat": "pas encore démarré (démarre à la prochaine vérification horaire)"}
+    out = gardien_or.summary(p, btc_price, gold)
+    out["active"] = GARDIEN_OR_ENABLED
+    out["ordres_reels"] = "aucun (simulation)"
+    return out
+
+
+@app.get("/gardien/or")
+def gardien_or_page():
+    """Panier SIMULÉ 50 % gardien BTC + 50 % or (PAXG), rééquilibré si l'écart dépasse 10 points. Aucun ordre réel."""
+    try:
+        price = gardien_sim.fetch_price("XBTEUR")
+    except Exception:
+        price = None
+    return jsonify(_gardien_or_public(price)), 200
 
 
 GARDIEN_HISTORY_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "btceur_journalier.csv")
