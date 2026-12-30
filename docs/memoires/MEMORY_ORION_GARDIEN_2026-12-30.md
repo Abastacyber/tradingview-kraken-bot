@@ -41,3 +41,16 @@
 - En 15 min : −72 % à −86 %. À levier 10 (minimum eToro) : 100 € deviennent 8 à 19 €.
 - Sur 2024-2026 : **garder l'or +78 %**, **gardien journalier sur l'or +68 %** (perte max −22 %). Cela conforte le panier or du gardien (variante C).
 - Recommandation : pas de day trading manuel de l'or en réel ; pour s'entraîner, le **compte démo eToro**.
+
+## Organisation des projets (30/12, en soirée)
+- **THUNDER → THUNDER GOLD** :
+  - nouvelle conversation « Projet ORION — THUNDER GOLD » sur la branche `thunder-gold` ;
+  - l'ancienne conversation THUNDER est archivée (réversible) ; son historique reste sur `orion-thunder`.
+- **Journal du compte démo eToro** : `docs/thunder_gold/JOURNAL_DEMO_ETORO_OR.xlsx`.
+  - Trois feuilles : Mode d'emploi, Journal, Bilan.
+  - Règles écrites avant : achat seul, tendance journalière, bougies 1 h, stop 1,5 ATR, objectif 2R, 100 $ × levier 10.
+  - Point d'étape après 50 trades et 2 mois, avec des critères fixés à l'avance.
+- **Base des projets** : `docs/BASE_PROJETS.md` (AEGIS, ORION GARDIEN, ORION THUNDER GOLD, MENHIR), avec les liens entre projets et le registre des leçons.
+- **MENHIR** = uniquement le compte-titres et le PEA sur Trade Republic. Conversation à ouvrir. Rien trouvé d'antérieur (Drive, dépôt, conversations).
+- **Nouvelle règle** (dans `CLAUDE.md`) : conversation compactée ou qui perd en qualité → passation et nouvelle conversation.
+  Cette conversation GARDIEN a déjà été compactée une fois : son remplacement est proposé au propriétaire.
