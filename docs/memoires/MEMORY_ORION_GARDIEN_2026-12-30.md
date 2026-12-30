@@ -33,3 +33,11 @@
 ## Prochaine action (Claude GARDIEN)
 - Récupérer le résumé du test THUNDER et la veille du 03/01/2027.
 - Vérifier le démarrage du panier or sur `/gardien/or`, et le rééquilibrage du 1er janvier : en principe aucun, puisque l'écart est d'environ 0.
+
+## Résultat du test THUNDER (EXP23, reçu le 30/12)
+- **Rejeté** : 0 variante sur 8 ne passe les critères fixés avant le test.
+- **Meilleure variante** (bougies 1 h, règle du gardien, objectif 2R) : +10 % en 2024-2026, mais −34 % en 2020-2023.
+  Aucun réglage voisin n'est solide : ce n'est pas un vrai avantage.
+- En 15 min : −72 % à −86 %. À levier 10 (minimum eToro) : 100 € deviennent 8 à 19 €.
+- Sur 2024-2026 : **garder l'or +78 %**, **gardien journalier sur l'or +68 %** (perte max −22 %). Cela conforte le panier or du gardien (variante C).
+- Recommandation : pas de day trading manuel de l'or en réel ; pour s'entraîner, le **compte démo eToro**.
