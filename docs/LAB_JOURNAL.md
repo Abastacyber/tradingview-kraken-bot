@@ -617,3 +617,14 @@ Source : Coin Metrics (API communautaire gratuite, accès `community-api.coinmet
 - Achat en capitulation (MVRV < 1) : plus de rendement sur 2020-2026 en longue période, mais perte max plus profonde (anticipation).
 - MVRV au 12/12/2026 : 0,93 (zone de capitulation historique) — information de contexte, pas un signal du gardien.
 - **Leçon :** le gardien confirme déjà la tendance ; les données de la blockchain n'apportent pas de meilleur moment de réaction.
+
+## EXP23 — 30/12/2026 — Script AFYH GOLD en achat seulement, filtré par la tendance journalière
+
+Rapport : `lab/results/EXP23_afyh_achat_tendance.md` · Script : `lab/exp23_afyh_achat_tendance.py` · Critères avant : `docs/thunder/EXP23_CRITERES_AFYH_ACHAT_TENDANCE.md`
+Demande du propriétaire depuis la conversation GARDIEN (30/12) : « go pour le test au labo dans THUNDER ».
+
+- 8 variantes (15 min / 1 h × filtre prix > EMA200 ou règle du gardien × sortie TP 2R ou suiveur) : **0 passe les critères.**
+- Meilleure : 1 h, règle du gardien, TP 2R : **+10 % en 2024-2026** (EXP19 : -72 %), mais **-34 % en 2020-2023**, plateau 0 %, PF 1,05.
+- Levier 10 sur 100 € : 8 à 19 € en 2024-2026. Garder l'or : +78 % ; gardien journalier sur l'or : +68 %.
+- Vérification Dukascopy (or au comptant) impossible : accès coupé par le fournisseur.
+- **Leçon :** achat seul + tendance est la bonne direction (de -72 % à ≈ 0/+10 %), mais l'avantage n'est pas robuste ; la tendance journalière elle-même (garder / gardien) fait bien mieux.
