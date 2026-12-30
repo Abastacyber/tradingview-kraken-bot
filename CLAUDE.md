@@ -9,8 +9,9 @@
   (stratégie, argent, passage LIVE).
 
 ## Au début de chaque séance
-0. **Sur la branche `orion-thunder` (conversation ORION THUNDER)** : lire d'abord `docs/thunder/PLAN_ORION_THUNDER.md`
-   et la dernière mémoire `docs/memoires/MEMORY_ORION_THUNDER_*.md`. Ne jamais pousser sur `feature/orion-protocol-v1`.
+0. **Sur la branche `thunder-gold` (conversation ORION THUNDER GOLD)** : lire d'abord `docs/thunder_gold/PASSATION_THUNDER_GOLD_2026-12-30.md`,
+   la dernière mémoire `docs/memoires/MEMORY_ORION_THUNDER_GOLD_*.md` (ou à défaut `MEMORY_ORION_THUNDER_*.md`) et `docs/BASE_PROJETS.md`.
+   Ne jamais pousser sur `feature/orion-protocol-v1`. Lire la mémoire GARDIEN avec `git show origin/feature/orion-protocol-v1:docs/MEMORY_ORION.md`.
 1. Lire `docs/MEMORY_ORION.md` (état actuel + prochaine action).
 2. Lire la dernière entrée de `docs/LAB_JOURNAL.md` et le dernier fichier de `docs/veille/`.
 3. Récupérer la ou les veilles hebdomadaires non encore enregistrées. La veille automatique
@@ -22,15 +23,24 @@
 4. ORION tourne EN RÉEL depuis le 25/11/2026 (enveloppe 20 €) : limiter les envois sur `feature/orion-protocol-v1` (chaque envoi redémarre le bot) ;
    tester avant tout envoi ; toute modification des ordres réels = Effort « Élevé » et accord du propriétaire.
 
-## Deux sous-projets, deux conversations, deux branches
+## Les projets du propriétaire (base commune : `docs/BASE_PROJETS.md`, à lire et tenir à jour)
 - **ORION GARDIEN** (bot prudent, EN RÉEL) : branche `feature/orion-protocol-v1` (déployée sur Render).
-- **ORION THUNDER** (bot rapide, day trading / scalping, décidé le 11/12/2026) : branche **`orion-thunder`**
-  (jamais déployée sur Render). Sa conversation est séparée. Plan : `docs/thunder/PLAN_ORION_THUNDER.md`.
-  Une session THUNDER ne pousse JAMAIS sur `feature/orion-protocol-v1` et ne touche jamais au bot réel.
+- **ORION THUNDER GOLD** (ex-THUNDER, renommé le 30/12/2026) : trading rapide de l'or, en **compte démo eToro** seulement,
+  avec le journal `docs/thunder_gold/JOURNAL_DEMO_ETORO_OR.xlsx`, plus le laboratoire. Branche **`thunder-gold`**, jamais déployée ;
+  l'historique de THUNDER reste sur `orion-thunder`. Conversation séparée.
+  Une session THUNDER GOLD ne pousse JAMAIS sur `feature/orion-protocol-v1` et ne touche jamais au bot réel.
+- **MENHIR** : **uniquement** la gestion du portefeuille long terme (compte-titres + PEA) sur Trade Republic. Conversation à ouvrir.
+- **AEGIS** : ancien projet (Google Drive), réservoir d'idées et d'indicateurs.
+- Les projets sont distincts mais se servent les uns les autres (laboratoire, leçons, veille) : voir `docs/BASE_PROJETS.md`.
+
+## Conversation compactée = nouvelle conversation (règle du propriétaire, 30/12/2026)
+- Quand une conversation a été compactée (historique résumé automatiquement) ou perd en qualité : le dire au propriétaire,
+  écrire la mémoire datée, lancer une nouvelle conversation pour le même projet avec une passation complète
+  (outil `create_session`, même environnement, même branche), puis archiver l'ancienne avec son accord.
 
 ## À la fin de chaque séance
 - **OBLIGATOIRE (demande du propriétaire, 11/12/2026) : créer un fichier mémoire daté et nommé d'après le sous-projet** :
-  `docs/memoires/MEMORY_ORION_GARDIEN_AAAA-MM-JJ.md` ou `docs/memoires/MEMORY_ORION_THUNDER_AAAA-MM-JJ.md`
+  `docs/memoires/MEMORY_ORION_GARDIEN_AAAA-MM-JJ.md`, `docs/memoires/MEMORY_ORION_THUNDER_GOLD_AAAA-MM-JJ.md` ou `docs/memoires/MEMORY_MENHIR_AAAA-MM-JJ.md`
   (état, ce qui a été fait, décisions, prochaine action, aucun secret), l'envoyer au propriétaire (SendUserFile)
   et le pousser sur la branche du sous-projet. Si un fichier du même jour existe déjà, le compléter.
 - Mettre à jour `docs/MEMORY_ORION.md` : ligne « Dernière mise à jour : JJ/MM/AAAA »,
