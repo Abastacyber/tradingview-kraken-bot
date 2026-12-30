@@ -151,6 +151,7 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **30/12/2026 (THUNDER GOLD)** — Ouverture de la conversation THUNDER GOLD (ex-THUNDER) : accueil du propriétaire, explication du journal démo eToro (or). Aucun trade encore. Mémoire : `docs/memoires/MEMORY_ORION_THUNDER_GOLD_2026-12-30.md`.
 - **30/12/2026 (THUNDER)** — EXP23 (demandé depuis la conversation GARDIEN) : script AFYH GOLD en achat seulement + tendance journalière → 0 / 8 validée (meilleure +10 % en 2024-26 mais -34 % en 2020-23). Garder l'or +78 %. Recommandation : pas de day trading manuel de l'or en réel. Mémoire : `docs/memoires/MEMORY_ORION_THUNDER_2026-12-30.md`.
 - **13/12/2026 (12)** — EXP22 : données de la blockchain (MVRV, Hash Ribbons, réserves des plateformes) comme filtres du gardien → rejetées. MVRV BTC au 12/12 = 0,93 (< 1).
 - **13/12/2026 (11)** — Nouvelle conversation « ORION GARDIEN — or en détention longue » créée. EXP21 : taux réels et dollar comme filtre pour l'or → rejeté (garder l'or fait mieux).
