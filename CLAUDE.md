@@ -9,6 +9,9 @@
   (stratégie, argent, passage LIVE).
 
 ## Au début de chaque séance
+0. **Sur la branche `menhir` (conversation MENHIR)** : lire d'abord `docs/menhir/PASSATION_MENHIR_2027-01-01.md`,
+   la dernière mémoire `docs/memoires/MEMORY_MENHIR_*.md` et `docs/BASE_PROJETS.md`. Les étapes 3 et 4 ci-dessous (veille ORION, bot réel)
+   ne concernent PAS MENHIR. Ne jamais pousser sur `feature/orion-protocol-v1`. Ne jamais passer d'ordre : le propriétaire agit lui-même sur Trade Republic.
 1. Lire `docs/MEMORY_ORION.md` (état actuel + prochaine action) et `docs/BASE_PROJETS.md`.
 2. Lire la dernière entrée de `docs/LAB_JOURNAL.md` et le dernier fichier de `docs/veille/`.
 3. Récupérer la ou les veilles hebdomadaires non encore enregistrées. La veille automatique
