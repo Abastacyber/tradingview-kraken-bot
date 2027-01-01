@@ -41,3 +41,12 @@ ORION GARDIEN » (ouverte le 07/11/2026) a été compactée. Le propriétaire a 
 - Au premier cycle réel (achat, puis stop chez Kraken, puis vente) : le vérifier ensemble.
 - Laboratoire : EXP24 (take-profit), critères écrits avant.
 - Rappel du 15/01/2027 (`trig_01QmCxQtv1ZUphsgCVjyQowt`) : récupérer son rapport.
+
+## Nouvelle conversation ouverte (01/01/2027, soir)
+- **Nouvelle conversation GARDIEN ouverte** ; elle remplace la conversation compactée (session_01KFR9e3ntB1gnZAX1G7Y8xM).
+- Santé du bot (lecture seule) : Render en ligne (déploiement 8ceb237 « live » à 20:42 UTC, redémarrage normal), aucune erreur dans les journaux du jour ;
+  bougie du 31/12 enregistrée : EN EUROS, clôture 46 866 €.
+- Signal recalculé depuis Kraken : EMA20 45 694 € < EMA50 50 019 € ; EMA200 59 719 €. Pas de signal. Variante rapide : EN EUROS aussi
+  (EMA10 45 767 € < EMA30 46 830 €). Prix au 01/01 soir : BTC/EUR 46 430 €, PAXG/EUR 3 373 €.
+- Le site du bot n'est pas joignable depuis la conversation (réseau) : vérification faite par les journaux Render et l'API Kraken.
+- Prochaine action : inchangée (veille du 03/01, attentes du propriétaire, EXP24 take-profit avec critères écrits avant).
