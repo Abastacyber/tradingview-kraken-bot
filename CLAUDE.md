@@ -26,7 +26,9 @@
   avec le journal `docs/thunder_gold/JOURNAL_DEMO_ETORO_OR.xlsx`, plus le laboratoire. Branche **`thunder-gold`**, jamais déployée ;
   l'historique de THUNDER reste sur `orion-thunder`. Conversation séparée.
   Une session THUNDER GOLD ne pousse JAMAIS sur `feature/orion-protocol-v1` et ne touche jamais au bot réel.
-- **MENHIR** : **uniquement** la gestion du portefeuille long terme (compte-titres + PEA) sur Trade Republic. Conversation à ouvrir.
+- **MENHIR** : **uniquement** la gestion du portefeuille long terme (compte-titres + PEA) sur Trade Republic. Branche **`menhir`**
+  (dossier `docs/menhir/`, jamais déployée), conversation séparée depuis le 01/01/2027. Une session MENHIR ne pousse JAMAIS sur
+  `feature/orion-protocol-v1`, ne touche jamais au bot ORION, et ne passe aucun ordre : c'est le propriétaire qui agit sur Trade Republic.
 - **AEGIS** : ancien projet (Google Drive), réservoir d'idées et d'indicateurs.
 - Les projets sont distincts mais se servent les uns les autres (laboratoire, leçons, veille) : voir `docs/BASE_PROJETS.md`.
 

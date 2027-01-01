@@ -1,6 +1,6 @@
 # ORION — MÉMOIRE VIVANTE
 
-**Dernière mise à jour : 30/12/2026**
+**Dernière mise à jour : 01/01/2027**
 **Statut : GARDIEN RÉEL actif depuis le 25/11/2026 (enveloppe 20 €) — en euros, en attente du signal d'achat**
 
 Ce fichier est LA mémoire du projet. Il est mis à jour (avec la date) à chaque séance de travail.
@@ -156,6 +156,10 @@ branche `feature/orion-protocol-v1`, environnement `tradingview-kraken-bot` → 
 
 ## 6. Journal des mises à jour
 
+- **01/01/2027** — « Ouvrir GARDIEN et MENHIR » (propriétaire). Passation `docs/memoires/MEMORY_ORION_GARDIEN_2027-01-01.md`.
+  - Nouvelle conversation GARDIEN ouverte, car l'ancienne a été compactée.
+  - Conversation **MENHIR** ouverte : portefeuille Trade Republic (PEA + compte-titres), branche `menhir`.
+  - Bot vérifié : clôture du 31/12 à 46 866 €, EN EUROS. Panier or : première vérification mensuelle, aucun rééquilibrage (normal).
 - **30/12/2026 (3)** — Demandes du propriétaire :
   - **THUNDER renommé THUNDER GOLD** : l'ancienne conversation est archivée (réversible). La nouvelle conversation « Projet ORION — THUNDER GOLD » travaille sur la branche `thunder-gold`, créée à partir de `orion-thunder`, dont l'historique est gardé.
   - **Journal du compte démo eToro** : `docs/thunder_gold/JOURNAL_DEMO_ETORO_OR.xlsx` (règles fixées avant, bilan automatique, point d'étape après 50 trades et 2 mois).

@@ -10,9 +10,9 @@
 | Projet | But | Plateforme | État au 30/12/2026 | Argent réel | Conversation | Où sont les fichiers |
 |---|---|---|---|---|---|---|
 | **AEGIS** | Ancien projet : indicateurs de trading (Heikin Ashi, Bollinger, MACD, Connors RSI) et script « AFYH GOLD » | TradingView, eToro | **Archivé**, sert de réservoir d'idées | Non | — | Google Drive (scripts Pine, documents AEGIS) |
-| **ORION GARDIEN** | Bot prudent : suit la tendance journalière du bitcoin, stop 12 ATR | Kraken (bot sur Render) | **EN RÉEL** depuis le 25/11/2026 (20 €). En euros, attend un signal. Simulations en parallèle : variante rapide, **panier gardien + or 50/50** | Oui (20 €) | « Projet ORION bot de trading — ORION GARDIEN » | branche `feature/orion-protocol-v1` |
+| **ORION GARDIEN** | Bot prudent : suit la tendance journalière du bitcoin, stop 12 ATR | Kraken (bot sur Render) | **EN RÉEL** depuis le 25/11/2026 (20 €). En euros, attend un signal. Simulations en parallèle : variante rapide, **panier gardien + or 50/50** | Oui (20 €) | « Projet ORION — ORION GARDIEN (2) » (depuis le 01/01/2027) | branche `feature/orion-protocol-v1` |
 | **ORION THUNDER GOLD** (ex-THUNDER, renommé le 30/12/2026) | Trading rapide de l'or (day trading), d'abord en **compte démo** avec un journal chiffré | eToro (démo), laboratoire `lab/` | **Démo seulement.** Labo : aucune méthode rapide validée (EXP14-EXP23) | **Non** (démo) | « Projet ORION — THUNDER GOLD » | branche `thunder-gold` (historique THUNDER gardé sur `orion-thunder`) ; journal : `docs/thunder_gold/JOURNAL_DEMO_ETORO_OR.xlsx` |
-| **MENHIR** | **Uniquement** la gestion du portefeuille long terme : compte-titres et PEA | Trade Republic | **À lancer** (conversation à ouvrir). Aucune information antérieure retrouvée (Drive, dépôt, conversations) | À définir (ordres passés par le propriétaire) | à créer | à créer |
+| **MENHIR** | **Uniquement** la gestion du portefeuille long terme : compte-titres et PEA | Trade Republic | **Démarré le 01/01/2027** : phase 0, l'inventaire. Aucune information antérieure retrouvée (Drive, dépôt, conversations) | À définir (ordres passés par le propriétaire) | « Projet MENHIR — portefeuille Trade Republic (PEA + compte-titres) » | branche `menhir`, dossier `docs/menhir/` |
 
 ## 2. Comment les projets se servent les uns les autres
 
